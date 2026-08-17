@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winest Collection | Product Details</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="product-detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 1. Base Styles (Light Mode) */
+html {
+    background: linear-gradient(135deg, hsl(0, 94%, 21%) 0%, hsl(0, 93%, 24%) 50%, hsl(0, 97%, 24%) 100%);
+    min-height: 100%;
+}
+
+body {
+    background: transparent;
+    color: #ffffff;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Ensure the wrapper is full width */
+.comments-forum-wrapper {
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px clamp(18px, 5vw, 64px);
+            border-radius: 16px;
+            width: min(100%, 1280px);
+            max-width: 1280px;
+}
+
+/* Ensure the input row button stays aligned */
+.comment-input-row button {
+    margin-top: 0 !important; /* Overrides the 20px margin in your original code to fix vertical alignment */
+}
+
+/* 2. Dark Mode Overrides (Takes over when the class is added) */
+body.dark-mode-active {
+    background: linear-gradient(135deg, #121212 0%, #1f1f1f 100%);
+    color: #e0e0e0;
+}
+        body {
+            padding-top: 124px !important;
+            background: transparent;
+            position: relative;
+            z-index: 0;
+        }
+
+        .bg-circles {
+            position: fixed !important;
+            top: 124px !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: calc(100vh - 124px) !important;
+            z-index: 0 !important;
+            overflow: hidden !important;
+            pointer-events: none !important;
+            opacity: 0.9;
+            transform: none !important;
+            transition: none !important;
+        }
+
+        .glass-navbar {
+            z-index: 3000 !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            box-shadow: 0 2px 18px rgba(26, 8, 8, 0.08);
+        }
+
+        .product-page-header,
+        .product-detail-container,
+        .comments-forum-wrapper,
+        .related-products-section,
+        .site-footer,
+        #main-app {
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-page-header {
+            padding-top: 0;
+            margin-top: 0;
+            max-width: 1200px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 20px;
+            padding-right: 20px;
+            box-sizing: border-box;
+        }
+
+        .product-detail-container {
+            margin-top: 10px;
+            padding-top: 12px;
+            max-width: 1200px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            box-sizing: border-box;
+        }
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            z-index: 0;
+        }
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            background: #6366f1;
+            top: -10%;
+            right: 10%;
+        }
+        .circle-2 {
+            width: 500px;
+            height: 500px;
+            background: #db2777;
+            bottom: -10%;
+            left: 5%;
+        }
+
+        /* Container Padding Adjusted for Clean View Without Nav Collisions */
+        .product-detail-container {
+            padding: 40px 20px !important;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            box-sizing: border-box;
+        }
+
+        /* Custom Interactive Selection Small Round Button Pill Structures */
+        .round-selection-pill {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 50% !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            text-align: center;
+        }
+        .round-selection-pill:hover {
+            border-color: rgba(255, 255, 255, 0.6) !important;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .round-selection-pill.active {
+            background: #fff !important;
+            color: #0f172a !important;
+            border-color: #fff !important;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Color Circle Pill Specific Adjustments */
+        .color-round-pill {
+            width: 10px !important;
+            height: 40px !important;
+            border-radius: 50% !important;
+            cursor: pointer;
+            display: inline-flex;
+            position: relative;
+            transition: transform 0.2s, border-color 0.2s;
+            border: 2px solid transparent;
+        }
+        .color-round-pill:hover {
+            transform: scale(1.1);
+        }
+        .color-round-pill.active {
+            border-color: #fff !important;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+        .color-round-pill.active::after {
+            content: "\f00c";
+            font-family: "Font Awesome 5 Free", "Font Awesome 6 Free";
+            font-weight: 900;
+            color: #fff;
+            font-size: 0.65rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+        .color-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.color-circle {
+    width: 10px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-circle:hover {
+    transform: scale(1.1);
+}
+
+.color-circle.selected {
+    border: 2px solid #fff;
+    outline: 2px solid #ebebea; /* Highlight selection with your orange theme */
+}
+
+        /* Lightbox Layout Profiles */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px);
+            z-index: 3000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .lightbox-overlay.active { opacity: 1; pointer-events: auto; }
+        .lightbox-card { position: relative; max-width: 85%; max-height: 85%; }
+        .lightbox-img { max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: 8px; }
+        .lightbox-close {
+            position: absolute; top: -40px; right: 0; background: none; border: none;
+            color: #fff; font-size: 2rem; cursor: pointer;
+        }
+        .product-page-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 0 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.dark-mode-active .product-page-header {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.back-store-btn {
+    background: none;
+    border: 1px solid hsl(0, 33%, 99%);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: hsl(0, 0%, 98%);
+    transition: all 0.2s;
+    margin-top: 40px
+}
+
+.back-store-btn:hover {
+    background: #333;
+    color: #fff;
+}
+
+body.dark-mode-active .back-store-btn {
+    border-color: #fff;
+    color: #fff;
+}
+body.dark-mode-active .back-store-btn:hover {
+    background: #fff;
+    color: #000;
+}
+/* Update or add this to your existing CSS styles */
+.site-footer {
+    margin-top: 200px; /* Adjust this value (e.g., 50px, 80px, 100px) to increase/decrease the space */
+    background-color: #fcfafa; /* Ensure these match your footer styles */
+    color: #ffffff;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.related-products-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding: 20px 20px 10px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+    box-shadow: none;
+}
+
+.related-products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 12px;
+}
+
+.related-products-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.related-products-header a {
+    color: #dfb76c;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.related-products-strip {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x proximity;
+    position: relative;
+    z-index: 1;
+}
+
+.related-product-card {
+    min-width: 180px;
+    max-width: 180px;
+    background: #fff;
+    border: 1px solid rgba(125, 10, 10, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #2c1a1a;
+    scroll-snap-align: start;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 8px 20px rgba(71, 18, 18, 0.08);
+}
+
+.related-product-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(168, 15, 18, 0.25);
+    box-shadow: 0 12px 22px rgba(71, 18, 18, 0.12);
+}
+
+.related-product-card img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: #f7f7f7;
+}
+
+.related-product-card-body {
+    padding: 10px 12px 12px;
+}
+
+.related-category {
+    display: inline-block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #a80f12;
+    margin-bottom: 8px;
+}
+
+.related-product-card h4 {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #2c1a1a;
+    min-height: 42px;
+}
+
+.related-price {
+    color: #a80f12;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+    </style>
+</head>
+<script>
+    if (localStorage.getItem('winest_display_theme') === 'dark') {
+        document.body.classList.add('dark-mode-active');
+    }
+
+    // Background stays fixed behind the page and below the nav so it does not drift upward.
+</script>
+
+<body>
+            <div id="main-app">
+
+
+
+                 <main class="store-container hidden" id="my-orders-view-section">
+            <div class="orders-page-header">
+                <button class="back-store-btn" onclick="closeOrdersPage()">
+                    <i class="fas fa-arrow-left"></i> Back to Store
+                </button>
+                <h2>My Orders Hub</h2>
+            </div>
+
+            <div class="orders-status-tabs-row">
+                <button class="order-tab-link active" onclick="switchOrderStatusTab('all')">All</button>
+                <button class="order-tab-link" onclick="switchOrderStatusTab('pay')">To Pay</button>
+                <button class="order-tab-link" onclick="switchOrderStatusTab('receive')">To Receive</button>
+            </div>
+
+            <div class="orders-items-list-wrapper" id="orders-list-target-container"></div>
+            
+            <div id="bulk-pay-footer-panel" class="bulk-pay-sticky-footer hidden">
+                <div class="bulk-info-segment">
+                    <span style="color:#aaa; font-size:0.9rem;">Selected Queue Total:</span>
+                    <strong id="bulk-selected-total-label" style="color:#f5b942; font-size:1.1rem; margin-left:8px; font-weight:700;">GH₵ 0.00</strong>
+                </div>
+                <button class="pay-now-action-btn" onclick="triggerBulkMoMoPayment()">Pay Selected in Bulk</button>
+            </div>
+        </main>
+
+        <div id="cart-panel" class="side-panel">
+            <div class="panel-header">
+                <h3>My Shopping Cart</h3>
+                <button class="close-btn" onclick="togglePanel('cart-panel')">&times;</button>
+            </div>
+            <div class="panel-content" id="cart-items-container"></div>
+            <div class="panel-footer">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span id="cart-total">GH₵ 0.00</span>
+                </div>
+                <button class="btn-primary checkout-btn" onclick="redirectToCheckoutPage()">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <div id="favorites-panel" class="side-panel">
+            <div class="panel-header">
+                <h3>Saved Favorites</h3>
+                <button class="close-btn" onclick="togglePanel('favorites-panel')">&times;</button>
+            </div>
+            <div class="panel-content" id="fav-items-container"></div>
+        </div>
+
+        <div id="momo-modal" class="modal-overlay hidden">
+            <div class="glass-card momo-card">
+                <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
+                <div class="checkout-header">
+                    <div>
+                        <span class="badge" style="background: rgba(255,204,0,0.12); color: #ffcc00; padding: 5px 10px; border-radius: 999px; font-size: 0.8rem;">Secure Checkout</span>
+                        <h3>Complete Your Order</h3>
+                        <p>Enter your preferred contact and delivery details. We’ll confirm your shipment as soon as payment clears.</p>
+                    </div>
+                    <div class="checkout-total-pill">
+                        <span>Total Due</span>
+                        <strong id="modal-total">GH₵ 0.00</strong>
+                    </div>
+                </div>
+
+                <form id="order-form" onsubmit="finalizeOrder(event)">
+                    <div class="checkout-row">
+                        <div class="input-group">
+                            <label for="momo-name">Full Name</label>
+                            <input type="text" id="momo-name" placeholder="Name for Delivery" required oninput="updateCheckoutSummaryDetails()">
+                        </div>
+                        <div class="input-group">
+                            <label for="momo-number">Contact Number</label>
+                            <input type="tel" id="momo-number" placeholder="e.g. 0541234567" pattern="[0-9]{10}" required>
+                        </div>
+                    </div>
+
+                    <div class="checkout-row">
+                        <div class="input-group">
+                            <label for="momo-network">Delivery Region</label>
+                            <select id="momo-network" required onchange="updateCheckoutSummaryDetails()">
+                                <option value="Ahafo">Ahafo</option>
+                                <option value="Ashanti">Ashanti</option>
+                                <option value="Bono">Bono</option>
+                                <option value="Bono East">Bono East</option>
+                                <option value="Central">Central</option>
+                                <option value="Eastern">Eastern</option>
+                                <option value="Greater Accra">Greater Accra</option>
+                                <option value="North East">North East</option>
+                                <option value="Northern">Northern</option>
+                                <option value="Oti">Oti</option>
+                                <option value="Savannah">Savannah</option>
+                                <option value="Upper East">Upper East</option>
+                                <option value="Upper West">Upper West</option>
+                                <option value="Volta">Volta</option>
+                                <option value="Western">Western</option>
+                                <option value="Western North">Western North</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="momo-email">Email Address</label>
+                            <input type="email" id="momo-email" placeholder="you@example.com">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="momo-address">Delivery Address</label>
+                        <input type="text" id="momo-address" placeholder="Street, town, landmark" required>
+                    </div>
+
+                    <div class="checkout-row full-width">
+                        <div class="input-group">
+                            <label for="momo-notes">Delivery Instructions</label>
+                            <textarea id="momo-notes" rows="3" placeholder="Leave special delivery instructions"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary checkout-submit">Confirm & Pay</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="global-lightbox" class="lightbox-overlay" onclick="closeImagePopout()">
+        <button class="lightbox-close" onclick="closeImagePopout(event)">&times;</button>
+        <div class="lightbox-card" onclick="event.stopPropagation()">
+            <img id="lightbox-target-img" src="" alt="Full Scale Preview" class="lightbox-img">
+        </div>
+    </div>
+
+
+
+    <div class="product-page-header">
+        <button class="back-store-btn" onclick="window.location.href='index.html'" data-i18n="backToStore">
+            <i class="fas fa-arrow-left"></i> Back to Store
+        </button>
+         <h2 style="margin-top: 40px; margin-left: 0;" data-i18n="productDetailsTitle">Product Details</h2>
+    </div>
+
+    <div class="bg-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <main class="product-detail-container">
+        <div class="detail-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 20px; align-items: center;">
+            
+            <div class="product-gallery-view">
+                <div class="main-display-frame" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 15px; position: relative;">
+                    <img id="primary-product-photo" src="images/winest.png" alt="Main View" style="max-width: 100%; max-height: 400px; object-fit: contain; border-radius: 8px; cursor: zoom-in;" onclick="openImagePopout(this.src)" onerror="this.src='images/winest.png'">
+                </div>
+                <div id="multi-images-carousel-strip" style="display: flex; gap: 10px; margin-top: 15px; overflow-x: auto; padding-bottom: 5px;"></div>
+            </div>
+
+            <div class="product-meta-specification-board">
+                <h2 id="meta-product-title" style="font-size: 1.8rem; margin: 0 0 10px 0; font-weight: 700;">Loading Item Title...</h2>
+                <div id="meta-product-category" style="display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; font-size: 0.75rem; font-weight: bold; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; margin-bottom: 15px;">General</div>
+                
+                <div class="price-tier-tag-line">
+                    GH₵ <span id="meta-product-live-price">0.00</span>
+                </div>
+
+                <div id="meta-product-description" style="margin-bottom: 20px; color: rgba(255,255,255,0.8); line-height: 1.6; font-size: 0.95rem;">
+    Loading description...
+</div>
+
+<hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 20px;">
+
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 20px;">
+
+                <div id="size-selection-block" class="specification-selection-group" style="margin-bottom: 22px;">
+                    <h4 style="margin: 0 0 10px 0; font-size: 0.9rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px;" data-i18n="selectSize">Select Size:</h4>
+                    <div id="dynamic-sizes-round-wrapper-row" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        </div>
+                </div>
+
+               <div class="specification-selection-group" style="margin-bottom: 20px;">
+    <h4 style="margin: 0 0 10px 0; font-size: 0.9rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px;" data-i18n="quantityLabel">Quantity:</h4>
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <button class="round-selection-pill" onclick="changeQty(-1)">-</button>
+        <span id="product-qty-display" style="font-size: 1.2rem; font-weight: bold;">1</span>
+        <button class="round-selection-pill" onclick="changeQty(1)">+</button>
+</div>
+ <div class="color-selection">
+    <h4 style="margin: 0 0 10px 0; font-size: 0.9rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 20px;" data-i18n="selectColor">Select Color:</h4>
+    <div class="color-options">
+        <button class="color-circle" style="background-color: black;" onclick="selectRoundColorPillOption(this, 'Black')"></button>
+        <button class="color-circle" style="background-color: blue;" onclick="selectRoundColorPillOption(this, 'Blue')"></button>
+        <button class="color-circle" style="background-color: red;" onclick="selectRoundColorPillOption(this, 'Red')"></button>
+        <button class="color-circle" style="background-color: white; border: 1px solid #ccc;" onclick="selectRoundColorPillOption(this, 'White')"></button>
+        <button class="color-circle" style="background-color: rgb(181, 127, 136);" onclick="selectRoundColorPillOption(this, 'Pink')"></button>
+        <button class="color-circle" style="background-color: green;" onclick="selectRoundColorPillOption(this, 'Green')"></button>
+    </div>
+    </div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 20px; width: 100%; max-width: 460px;">
+    <button id="product-add-to-cart-btn" class="buy-now-btn" type="button" style="flex: 1; min-width: 0; height: 50px; padding: 15px; font-size: 1.02rem; border-radius: 8px; cursor: pointer; border: none; background: #dfb76c; color: rgb(10, 10, 10); font-weight: 700;">
+        Add to Cart
+    </button>
+
+    <button id="product-direct-checkout-btn" class="buy-now-btn" onclick="(function(){ const title = document.getElementById('meta-product-title')?.innerText || new URLSearchParams(location.search).get('name') || 'Selected Product'; const priceText = document.getElementById('meta-product-live-price')?.innerText || '0'; const price = Number(String(priceText).replace(/[^0-9.]/g,'')) || 0; const qtyNode = document.getElementById('product-qty-display'); const quantity = qtyNode ? Number(qtyNode.innerText || 1) : 1; const image = document.getElementById('primary-product-photo')?.src || 'images/winest.png'; const productId = Number(new URLSearchParams(location.search).get('id')) || Date.now(); const payload = { mode: 'direct', items: [{ id: productId, name: title, price, quantity, selectedSize: '', selectedColor: 'Default', image }] }; localStorage.setItem('winest_checkout_payload', JSON.stringify(payload)); window.location.href = 'checkout.html'; })();" style="flex: 1; min-width: 0; height: 50px; padding: 15px; font-size: 1.02rem; border-radius: 8px; cursor: pointer; border: none; background: #dfb76c; color: rgb(10, 10, 10); font-weight: 700;">
+        Checkout
+    </button>
+</div>
+
+    </main>
+
+
+   <section class="comments-forum-wrapper">
+    <h3 style="margin: 0 0 15px 0; width: 100%; font-size: 1.2rem;" data-i18n="customerFeedback">
+        <i class="fas fa-comments"></i> Customer Feedback
+    </h3>
+    
+    <div style="background: rgba(255,255,255,0.04); padding: 10px 15px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 10px;">
+        <strong>Akosua B.</strong> (Verified Purchaser): <span style="color: rgba(255,255,255,0.85); margin-left: 5px;">Excellent quality! This fits beautifully and delivery was incredibly fast. Will buy again.</span>
+    </div>
+    
+    <div id="comments-display" style="display: flex; flex-direction: column; gap: 10px; max-height: 250px; overflow-y: auto;">
+    </div>
+
+    <div class="comment-input-row" style="margin-top: 15px; display: flex; gap: 10px; align-items: center;">
+        <input type="text" id="comment-input" placeholder="Type your comment..." data-i18n-placeholder="typeCommentPlaceholder" style="flex: 1; padding: 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff;">
+        <button onclick="sendComment()" style="padding: 12px 20px; border-radius: 6px; border: none; background: #dfb76c; color: #0f0c0c; cursor: pointer;" data-i18n="postComment">
+            Post
+        </button>
+    </div>
+</section>
+
+<section class="related-products-section" style="max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 20px; box-sizing: border-box;">
+    <div class="related-products-header">
+        <h3 data-i18n="moreItemsYouMayLike"><i class="fas fa-bolt"></i> More items you may like</h3>
+        <a href="index.html" data-i18n="seeMore">See more</a>
+    </div>
+    <div id="related-products-strip" class="related-products-strip"></div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <!-- Branding Section -->
+        <div class="footer-section">
+            <h3>Winest Collection</h3>
+            <p>Your premier fashion and lifestyle brand.</p>
+            <div class="social-icons">
+                <!-- Add your social media links here -->
+            </div>
+        </div>
+
+        <!-- Links Sections -->
+        <div class="footer-section">
+            <h4>SHOP</h4>
+            <ul>
+                <li><a href="more-items.html">All Products</a></li>
+                <li><a href="more-items.html?category=fashion">Fashion</a></li>
+                <li><a href="more-items.html?category=accessories">Accessories</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>HELP</h4>
+            <ul>
+                <li><a href="orders.html">Track Order</a></li>
+                <li><a href="orders.html">My Orders</a></li>
+                <li><a href="auth.html">Login</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="footer-section">
+   <div class="footer-section">
+    <h4>GET IN TOUCH</h4>
+    <p><i class="fas fa-map-marker-alt footer-icon-location"></i> Kasoa & Cape Coast</p>
+    
+    <p>
+        <i class="fab fa-whatsapp footer-icon-whatsapp"></i> 
+        <a href="https://wa.me/233505592866" target="_blank" style="color: #0e0800; text-decoration: none; font-weight: 400;">
+            0505592866
+        </a>
+    </p>
+    
+    <p><i class="fas fa-phone footer-icon-phone"></i> 0547060730 / 0244460010</p>
+    
+    <p><i class="fas fa-envelope footer-icon-email"></i> winestcollection@gmail.com</p>
+</div>
+</footer>
+
+ 
+</section>
+
+    <div id="global-lightbox" class="lightbox-overlay" onclick="closeImagePopout()">
+        <button class="lightbox-close" onclick="closeImagePopout(event)">&times;</button>
+        <div class="lightbox-card" onclick="event.stopPropagation()">
+            <img id="lightbox-target-img" src="" alt="Full Scale Preview" class="lightbox-img">
+        </div>
+    </div>
+
+<script src="app.js"></script>
+    <script>
+        let selectedActiveSizeValue = "";
+        let selectedActiveColorValue = "";
+
+        function getProductSizeOptions(product) {
+            const category = (product.category || '').toLowerCase();
+            const name = (product.name || '').toLowerCase();
+
+            const footwearKeywords = ['sneaker', 'shoe', 'slipper', 'sandals', 'sandal'];
+            const clothingKeywords = ['dress', 'boxer', 'boxers', 'crop top', 'top', 'shirt', 'blouse', 'nightwear', 'nightware', 'hairbonnet', 'hair bonnet', 'hair-bonnet', 'bonnet', 'clothing', 'cloth', 'apparel', 'trouser', 'pants', 'jeans'];
+
+            const isFootwear = footwearKeywords.some(keyword => category.includes(keyword) || name.includes(keyword));
+            if (isFootwear) {
+                return ["30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45"];
+            }
+
+            const isClothing = clothingKeywords.some(keyword => category.includes(keyword) || name.includes(keyword));
+            if (isClothing) {
+                return ["M", "L", "XL", "XXL"];
+            }
+
+            return null;
+        }
+
+        function buildFallbackProductFromUrl() {
+            const urlParametersTracker = new URLSearchParams(window.location.search);
+            const nameFromQuery = urlParametersTracker.get('name');
+            const categoryFromQuery = urlParametersTracker.get('category') || 'fashion';
+            const priceFromQuery = parseFloat(urlParametersTracker.get('price')) || 0;
+            const imageFromQuery = urlParametersTracker.get('image') || 'images/winest.png';
+
+            if (!nameFromQuery) return null;
+
+            return {
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                name: nameFromQuery,
+                category: categoryFromQuery,
+                price: priceFromQuery,
+                image: imageFromQuery,
+                images: [imageFromQuery],
+                description: `The ${nameFromQuery} is a premium item curated by Winest Collection for style, comfort, and everyday value.`,
+                colors: ['Black', 'White', 'Gold', 'Brown']
+            };
+        }
+
+        function renderRelatedProductsStrip() {
+            const container = document.getElementById('related-products-strip');
+            if (!container) return;
+
+            const catalog = (Array.isArray(products) && products.length)
+                ? products
+                : JSON.parse(localStorage.getItem('winest_cached_products_snapshot') || '[]');
+
+            if (!Array.isArray(catalog) || !catalog.length) return;
+
+            const seedProduct = currentTargetProductProfile || catalog[0];
+            const relatedPool = catalog.filter(item => item && item.id !== seedProduct.id);
+            const shuffled = [...relatedPool];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+
+            const relatedItems = shuffled.slice(0, 7);
+            container.innerHTML = relatedItems.map(item => `
+                <a class="related-product-card" href="product.html?id=${item.id}&name=${encodeURIComponent(item.name)}&category=${encodeURIComponent(item.category || 'general')}&price=${encodeURIComponent(item.price || 0)}&image=${encodeURIComponent(item.image || 'images/winest.png')}" aria-label="Open ${item.name}">
+                    <img src="${item.image || 'images/winest.png'}" alt="${item.name}" onerror="this.src='images/winest.png'">
+                    <div class="related-product-card-body">
+                        <span class="related-category">${(item.category || 'general').replace('-', ' ')}</span>
+                        <h4>${item.name}</h4>
+                        <div class="related-price">GH₵ ${Number(item.price || 0).toFixed(2)}</div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const urlParametersTracker = new URLSearchParams(window.location.search);
+            const routeProductUrlId = parseInt(urlParametersTracker.get('id'));
+
+            const globalCachedProductsSnapshot = localStorage.getItem('winest_cached_products_snapshot');
+            if (globalCachedProductsSnapshot) {
+                const totalInventoryArray = JSON.parse(globalCachedProductsSnapshot);
+                currentTargetProductProfile = totalInventoryArray.find(item => item.id === routeProductUrlId);
+            }
+
+            if (!currentTargetProductProfile && typeof initializeGlobalProductsEngine === 'function') {
+                await initializeGlobalProductsEngine();
+                if (Array.isArray(products)) {
+                    currentTargetProductProfile = products.find(item => item.id === routeProductUrlId);
+                }
+            }
+
+            if (!currentTargetProductProfile) {
+                currentTargetProductProfile = buildFallbackProductFromUrl() || getFallbackSeedProduct();
+            }
+
+            if (currentTargetProductProfile) {
+                hydrateProductSpecificDetailsViewDOM();
+            } else {
+                const titleEl = document.getElementById('meta-product-title');
+                if (titleEl) titleEl.innerText = "Product Profile Not Found";
+                renderRelatedProducts(true);
+                console.error("Product not found");
+            }
+        });
+
+        function getFallbackSeedProduct() {
+            const catalog = (typeof products !== 'undefined' && Array.isArray(products) && products.length)
+                ? products
+                : JSON.parse(localStorage.getItem('winest_cached_products_snapshot') || '[]');
+
+            if (Array.isArray(catalog) && catalog.length) {
+                return catalog[0];
+            }
+
+            return null;
+        }
+
+        function getRecommendedProductsForCurrentItem() {
+            const catalog = (typeof products !== 'undefined' && Array.isArray(products) && products.length)
+                ? products
+                : JSON.parse(localStorage.getItem('winest_cached_products_snapshot') || '[]');
+
+            const seedProduct = currentTargetProductProfile || getFallbackSeedProduct();
+            if (!seedProduct || !Array.isArray(catalog) || !catalog.length) {
+                return [];
+            }
+
+            const relatedPool = catalog.filter(item => item.id !== seedProduct.id);
+            if (!relatedPool.length) return [];
+
+            const rankedPool = [...relatedPool].sort((a, b) => {
+                const aSameCategory = a.category === seedProduct.category ? 0 : 1;
+                const bSameCategory = b.category === seedProduct.category ? 0 : 1;
+                if (aSameCategory !== bSameCategory) return aSameCategory - bSameCategory;
+                return Math.abs(a.price - seedProduct.price) - Math.abs(b.price - seedProduct.price);
+            });
+
+            const shuffledItems = [...rankedPool];
+            for (let i = shuffledItems.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledItems[i], shuffledItems[j]] = [shuffledItems[j], shuffledItems[i]];
+            }
+
+            return shuffledItems.slice(0, 7);
+        }
+
+        function renderRelatedProducts(forceRefresh = false) {
+            const container = document.getElementById('related-products-strip');
+            if (!container) return;
+
+            if (!currentTargetProductProfile) {
+                const fallbackProduct = getFallbackSeedProduct();
+                if (fallbackProduct) {
+                    currentTargetProductProfile = fallbackProduct;
+                }
+            }
+
+            const relatedItems = forceRefresh ? getRecommendedProductsForCurrentItem() : (container.dataset.relatedItems ? JSON.parse(container.dataset.relatedItems) : getRecommendedProductsForCurrentItem());
+
+            if (!relatedItems.length) {
+                container.innerHTML = '';
+                container.dataset.relatedItems = JSON.stringify([]);
+                return;
+            }
+
+            container.dataset.relatedItems = JSON.stringify(relatedItems);
+            container.innerHTML = relatedItems.map(item => `
+                <a class="related-product-card" href="product.html?id=${item.id}" aria-label="Open ${item.name}">
+                    <img src="${item.image || 'images/winest.png'}" alt="${item.name}" onerror="this.src='images/winest.png'">
+                    <div class="related-product-card-body">
+                        <span class="related-category">${(item.category || 'general').replace('-', ' ')}</span>
+                        <h4>${item.name}</h4>
+                        <div class="related-price">GH₵ ${Number(item.price || 0).toFixed(2)}</div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        window.syncProductPageCartButtonState = function() {
+            const addButton = document.getElementById('product-add-to-cart-btn');
+            if (!addButton) return;
+
+            const productId = Number(new URLSearchParams(window.location.search).get('id')) || (currentTargetProductProfile && currentTargetProductProfile.id);
+            const isInCart = Number.isFinite(productId) && Array.isArray(cart) && cart.some(item => Number(item.id) === Number(productId));
+            addButton.textContent = isInCart ? 'Added' : 'Add to Cart';
+            addButton.disabled = isInCart;
+            addButton.style.opacity = isInCart ? '0.9' : '1';
+            addButton.setAttribute('aria-pressed', String(isInCart));
+        };
+
+        window.handleProductAddToCartButton = function() {
+            const qtyNode = document.getElementById('product-qty-display');
+            const quantity = qtyNode ? Number(qtyNode.innerText || 1) : 1;
+            const productId = Number(new URLSearchParams(window.location.search).get('id')) || (currentTargetProductProfile && currentTargetProductProfile.id) || Date.now();
+            const productCatalog = (typeof products !== 'undefined' && Array.isArray(products) && products.length)
+                ? products
+                : JSON.parse(localStorage.getItem('winest_cached_products_snapshot') || '[]');
+            const matchedProduct = productCatalog.find(item => Number(item.id) === Number(productId)) || currentTargetProductProfile;
+            if (!matchedProduct) return;
+
+            const nextCart = Array.isArray(cart) ? [...cart] : [];
+            const existingIndex = nextCart.findIndex(item => Number(item.id) === Number(productId));
+            if (existingIndex > -1) {
+                nextCart[existingIndex].quantity += quantity;
+            } else {
+                nextCart.push({ ...matchedProduct, id: Number(productId), quantity });
+            }
+
+            cart = nextCart;
+            updateCartUI();
+            saveToCache();
+            if (typeof renderProducts === 'function') renderProducts();
+            window.syncProductPageCartButtonState();
+        };
+
+        window.addEventListener('DOMContentLoaded', function() {
+            const addButton = document.getElementById('product-add-to-cart-btn');
+            if (!addButton) return;
+
+            addButton.addEventListener('click', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                window.handleProductAddToCartButton();
+            });
+
+            const relatedSection = document.querySelector('.related-products-section');
+            if (relatedSection) {
+                relatedSection.addEventListener('click', function(event) {
+                    const clickedRelatedCard = event.target.closest('.related-product-card');
+                    if (clickedRelatedCard) return;
+                    renderRelatedProducts(true);
+                });
+            }
+
+            document.addEventListener('click', function(event) {
+                const clickedProductCard = event.target.closest('.related-product-card');
+                if (clickedProductCard) return;
+                if (document.querySelector('.related-products-section') && !event.target.closest('.related-product-card')) {
+                    renderRelatedProducts(true);
+                }
+            });
+
+            window.syncProductPageCartButtonState();
+        });
+
+        function hydrateProductSpecificDetailsViewDOM() {
+            const descElement = document.getElementById('meta-product-description');
+            if (descElement) {
+                if (currentTargetProductProfile.description) {
+                    descElement.innerText = currentTargetProductProfile.description;
+                } else if (typeof generateAutoDescription === 'function') {
+                    descElement.innerText = generateAutoDescription(currentTargetProductProfile);
+                } else {
+                    descElement.innerText = `The ${currentTargetProductProfile.name} is a premium item selected for quality and style.`;
+                }
+            }
+
+            document.getElementById('meta-product-title').innerText = currentTargetProductProfile.name;
+            document.getElementById('meta-product-category').innerText = currentTargetProductProfile.category || "General";
+            document.getElementById('meta-product-live-price').innerText = parseFloat(currentTargetProductProfile.price).toFixed(2);
+
+            const activeDefaultPhotoPath = currentTargetProductProfile.image || 'images/winest.png';
+            document.getElementById('primary-product-photo').src = activeDefaultPhotoPath;
+
+            const dynamicCarouselStripNode = document.getElementById('multi-images-carousel-strip');
+            const imagerySourceCollectionList = currentTargetProductProfile.images && currentTargetProductProfile.images.length > 0
+                ? currentTargetProductProfile.images
+                : [activeDefaultPhotoPath];
+
+            dynamicCarouselStripNode.innerHTML = imagerySourceCollectionList.map((imgSrc, index) => `
+                <img src="${imgSrc}" alt="Angle-${index}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid ${index === 0 ? '#6366f1' : 'transparent'}; background: rgba(255,255,255,0.02);" onclick="switchPrimaryDisplayPhoto(this, '${imgSrc}')" onerror="this.src='images/winest.png'">
+            `).join('');
+
+            const sizesRowContainer = document.getElementById('dynamic-sizes-round-wrapper-row');
+            const sizeSelectionBlock = document.getElementById('size-selection-block');
+            const sizeOptions = getProductSizeOptions(currentTargetProductProfile);
+
+            if (sizeOptions && sizeOptions.length > 0) {
+                if (sizesRowContainer) {
+                    sizesRowContainer.innerHTML = sizeOptions.map(sizeValue => `
+                        <div class="round-selection-pill" onclick="selectRoundSizePillOption(this, '${sizeValue}')">${sizeValue}</div>
+                    `).join('');
+                    if (sizesRowContainer.firstElementChild) sizesRowContainer.firstElementChild.click();
+                }
+                if (sizeSelectionBlock) {
+                    sizeSelectionBlock.style.display = 'block';
+                }
+            } else {
+                if (sizeSelectionBlock) {
+                    sizeSelectionBlock.style.display = 'none';
+                }
+                selectedActiveSizeValue = '';
+            }
+
+            const colorsRowContainer = document.querySelector('.color-options');
+            const availableColorsListArray = currentTargetProductProfile.colors && currentTargetProductProfile.colors.length > 0
+                ? currentTargetProductProfile.colors
+                : ["Black", "White", "Red", "Blue", "Gray"];
+
+            if (colorsRowContainer) {
+                colorsRowContainer.innerHTML = availableColorsListArray.map(colorName => {
+                    const hexColorCode = colorPaletteTokensMap[colorName] || "#555555";
+                    return `<button class="color-circle" style="background-color: ${hexColorCode};" onclick="selectRoundColorPillOption(this, '${colorName}')"></button>`;
+                }).join('');
+                if (colorsRowContainer.firstElementChild) colorsRowContainer.firstElementChild.click();
+            }
+
+            syncProductPageCartButtonState();
+            renderRelatedProducts();
+        }
+
+        window.switchPrimaryDisplayPhoto = function(thumbnailElement, targetedImageSrcPath) {
+            const primaryPhoto = document.getElementById('primary-product-photo');
+            if (!primaryPhoto) return;
+            primaryPhoto.src = targetedImageSrcPath;
+            const carouselSiblings = thumbnailElement.parentElement.children;
+            for(let imgNode of carouselSiblings) { imgNode.style.borderColor = 'transparent'; }
+            thumbnailElement.style.borderColor = '#6366f1';
+        };
+
+        window.selectRoundSizePillOption = function(clickedElement, sizeStringPayload) {
+            selectedActiveSizeValue = sizeStringPayload;
+            const sizePillSiblings = clickedElement.parentElement.children;
+            for(let pill of sizePillSiblings) { pill.classList.remove('active'); }
+            clickedElement.classList.add('active');
+        };
+
+        window.selectRoundColorPillOption = function(clickedElement, colorStringPayload) {
+            selectedActiveColorValue = colorStringPayload;
+            const colorPillSiblings = clickedElement.parentElement.children;
+            for(let swt of colorPillSiblings) { swt.classList.remove('active'); }
+            clickedElement.classList.add('active');
+        };
+
+        function launchDirectProductCheckoutOrder() {
+            const productTitle = document.getElementById('meta-product-title')?.innerText || new URLSearchParams(location.search).get('name') || 'Selected Product';
+            const productPriceText = document.getElementById('meta-product-live-price')?.innerText || '0';
+            const productPrice = Number(String(productPriceText).replace(/[^0-9.]/g, '')) || 0;
+            const productQtyNode = document.getElementById('product-qty-display');
+            const productQty = productQtyNode ? Number(productQtyNode.innerText || '1') : 1;
+            const productImage = document.getElementById('primary-product-photo')?.src || 'images/winest.png';
+            const productId = Number(new URLSearchParams(location.search).get('id')) || Date.now();
+
+            const payload = {
+                mode: 'direct',
+                items: [{
+                    id: productId,
+                    name: productTitle,
+                    price: productPrice,
+                    quantity: productQty,
+                    selectedSize: '',
+                    selectedColor: 'Default',
+                    image: productImage
+                }]
+            };
+
+            localStorage.setItem('winest_checkout_payload', JSON.stringify(payload));
+            window.location.href = 'checkout.html';
+        }
+
+        window.launchDirectProductCheckoutOrder = launchDirectProductCheckoutOrder;
+
+        function openImagePopout(imgUrlSrc) {
+            const lightbox = document.getElementById('global-lightbox');
+            const lightboxTargetImg = document.getElementById('lightbox-target-img');
+            if (lightbox && lightboxTargetImg) {
+                lightboxTargetImg.src = imgUrlSrc;
+                lightbox.classList.add('active');
+            }
+        }
+
+        function closeImagePopout(event) {
+            if (event) event.stopPropagation();
+            const lightbox = document.getElementById('global-lightbox');
+            if (lightbox) lightbox.classList.remove('active');
+        }
+
+        let currentQty = 1;
+
+function changeQty(delta) {
+    currentQty = Math.max(1, currentQty + delta);
+    document.getElementById('product-qty-display').innerText = currentQty;
+}
+
+function proceedToBuyNow() {
+    // This assumes you have the modal ID 'momo-modal' and function 'openCheckoutModal'
+    // You may need to adapt this if you are passing the product ID to the checkout
+    alert("Proceeding to payment for " + currentQty + " unit(s).");
+    // Add logic here to trigger the Paystack/MoMo modal
+    if(typeof openCheckoutModal === 'function') {
+        openCheckoutModal();
+    }
+}
+
+        function sendComment() {
+            const commentInputNode = document.getElementById('comment-input');
+            const commentsContainerNode = document.getElementById('comments-display');
+            if(!commentInputNode.value.trim()) return;
+
+            const localizedTimestamp = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            const newCommentRowElement = document.createElement('div');
+            newCommentRowElement.style.background = "rgba(255,255,255,0.04)";
+            newCommentRowElement.style.padding = "10px 15px";
+            newCommentRowElement.style.borderRadius = "6px";
+            newCommentRowElement.style.fontSize = "0.85rem";
+            newCommentRowElement.innerHTML = `<strong>You</strong> (${localizedTimestamp}): <span style="color: rgba(255,255,255,0.85); margin-left: 5px;">${commentInputNode.value.replace(/</g, "&lt;")}</span>`;
+            
+            commentsContainerNode.appendChild(newCommentRowElement);
+            commentsContainerNode.scrollTop = commentsContainerNode.scrollHeight;
+            commentInputNode.value = '';
+        }
+
+      /**
+ * REWRITTEN FINALIZEORDER FUNCTION
+ * This function dynamically calculates the total based on current UI state
+ * before triggering the Paystack popup.
+ */
+function finalizeOrder(event) {
+    if (event) event.preventDefault();
+
+    // 1. Dynamic calculation: Always grab the latest quantity from the DOM
+    const qtyDisplay = document.getElementById('product-qty-display');
+    const currentQty = qtyDisplay ? parseInt(qtyDisplay.innerText) : 1;
+    
+    // Ensure we have the base price (defaulting to the product profile)
+    const basePrice = (typeof currentTargetProductProfile !== 'undefined') ? 
+                       parseFloat(currentTargetProductProfile.price) : 0;
+    
+    const totalPayable = basePrice * currentQty;
+
+    // 2. Validation
+    if (totalPayable <= 0) {
+        alert("Checkout processing amount error. Please ensure a product is selected.");
+        return;
+    }
+
+    // 3. Gather customer details from the MoMo form
+    const phoneEl = document.getElementById('momo-number');
+    const nameEl = document.getElementById('momo-name');
+    const networkEl = document.getElementById('momo-network');
+    
+    const customerEmail = (typeof currentUser !== 'undefined' && currentUser.email) ? currentUser.email : "customer@winestcollection.com";
+    const customerPhone = phoneEl ? phoneEl.value : "N/A";
+    const customerName = nameEl ? nameEl.value : "Customer";
+    const chosenNetwork = networkEl ? networkEl.value : "mtn";
+    const merchantMobileWallet = "0534199945";
+
+    // 4. Initialize Paystack
+    const handler = PaystackPop.setup({
+        key: 'pk_live_8d64bcc0fa0225362e23b14e08d5b8bd4cff8ec8',
+        email: customerEmail,
+        // Convert to pesewas by multiplying by 100
+        amount: Math.round(totalPayable * 100), 
+        currency: 'GHS',
+        metadata: {
+            custom_fields: [
+                { display_name: "Target Merchant Wallet", variable_name: "merchant_wallet", value: merchantMobileWallet },
+                { display_name: "Payer Name", variable_name: "customer_name", value: customerName },
+                { display_name: "Payer MoMo Line", variable_name: "customer_phone", value: customerPhone },
+                { display_name: "Network Provider", variable_name: "mobile_network", value: chosenNetwork }
+            ]
+        },
+        channels: ['mobile_money', 'card'],
+        callback: function(transaction) {
+            alert(`Payment authorized! Reference: ${transaction.reference}`);
+            
+            // Logic to update your local order state
+            const purchaseTime = Date.now();
+            const uniqueId = "REC-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+            
+            // Push to orderState (assuming your global orderState exists)
+            if (typeof orderState !== 'undefined') {
+                orderState.receive.push({
+                    name: currentTargetProductProfile ? currentTargetProductProfile.name : "Product",
+                    quantity: currentQty,
+                    orderId: uniqueId,
+                    amountPaid: totalPayable,
+                    purchaseDate: purchaseTime
+                });
+            }
+
+            // Cleanup UI
+            const modal = document.getElementById('momo-modal');
+            if (modal) modal.classList.add('hidden');
+            
+            saveToCache();
+            if (typeof renderOrdersViewList === 'function') renderOrdersViewList();
+        },
+        onClose: function() {
+            alert('Payment window closed.');
+        }
+    });
+
+    handler.openIframe();
+}
+// --- Comment Management ---
+
+// Load comments when the page loads
+window.addEventListener('DOMContentLoaded', () => {
+    loadComments();
+});
+
+function saveComment(commentObj) {
+    const productId = new URLSearchParams(window.location.search).get('id');
+    const storageKey = `winest_comments_${productId}`;
+    const comments = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    comments.push(commentObj);
+    localStorage.setItem(storageKey, JSON.stringify(comments));
+}
+
+function markProductAsReviewed() {
+    const productId = new URLSearchParams(window.location.search).get('id');
+    if (!productId) return;
+
+    const reviewedMap = JSON.parse(localStorage.getItem('winest_reviewed_products') || '{}');
+    reviewedMap[productId] = {
+        reviewed: true,
+        reviewedAt: new Date().toISOString()
+    };
+    localStorage.setItem('winest_reviewed_products', JSON.stringify(reviewedMap));
+}
+
+function loadComments() {
+    const productId = new URLSearchParams(window.location.search).get('id');
+    const comments = JSON.parse(localStorage.getItem(`winest_comments_${productId}`) || "[]");
+    const container = document.getElementById('comments-display');
+    container.innerHTML = '';
+    
+    comments.forEach((c, index) => renderCommentUI(c, index));
+}
+
+function renderCommentUI(commentObj, index) {
+    const container = document.getElementById('comments-display');
+    const row = document.createElement('div');
+    row.style = "background: rgba(255,255,255,0.04); padding: 10px 15px; border-radius: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;";
+    
+    row.innerHTML = `
+        <div>
+            <strong>${commentObj.user}</strong> <small>(${commentObj.time})</small>: 
+            <span style="color: rgba(255,255,255,0.85);">${commentObj.text}</span>
+        </div>
+        <button onclick="deleteComment(${index})" style="background:none; border:none; color:red; cursor:pointer;"><i class="fas fa-trash"></i></button>
+    `;
+    container.appendChild(row);
+}
+
+function sendComment() {
+    const input = document.getElementById('comment-input');
+    if (!input.value.trim()) return;
+
+    const newComment = {
+        user: "You",
+        time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+        text: input.value
+    };
+
+    saveComment(newComment);
+    markProductAsReviewed();
+    loadComments(); // Refresh display
+    input.value = '';
+}
+
+function deleteComment(index) {
+    const productId = new URLSearchParams(window.location.search).get('id');
+    const storageKey = `winest_comments_${productId}`;
+    let comments = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    
+    comments.splice(index, 1); // Remove the comment
+    localStorage.setItem(storageKey, JSON.stringify(comments));
+    loadComments(); // Refresh display
+}
+      
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const addButton = document.getElementById('product-add-to-cart-btn');
+            if (!addButton) return;
+
+            const getTargetProductId = () => Number(new URLSearchParams(window.location.search).get('id'));
+
+            const syncFromCartState = () => {
+                const targetProductId = getTargetProductId();
+                const currentCart = Array.isArray(cart) ? cart : JSON.parse(localStorage.getItem('winest_cart') || '[]');
+                const inCart = Number.isFinite(targetProductId) && currentCart.some(item => Number(item.id) === Number(targetProductId));
+                addButton.textContent = inCart ? 'Added' : 'Add to Cart';
+                addButton.disabled = false;
+                addButton.style.opacity = '1';
+            };
+
+            addButton.addEventListener('click', () => {
+                const targetProductId = getTargetProductId();
+                if (!Number.isFinite(targetProductId)) return;
+
+                const productCatalog = (typeof products !== 'undefined' && Array.isArray(products) && products.length)
+                    ? products
+                    : JSON.parse(localStorage.getItem('winest_cached_products_snapshot') || '[]');
+
+                const matchedProduct = productCatalog.find(item => Number(item.id) === Number(targetProductId)) || currentTargetProductProfile;
+                const currentCart = Array.isArray(cart) ? [...cart] : JSON.parse(localStorage.getItem('winest_cart') || '[]');
+                const existingIndex = currentCart.findIndex(item => Number(item.id) === Number(targetProductId));
+
+                if (existingIndex > -1) {
+                    currentCart.splice(existingIndex, 1);
+                } else if (matchedProduct) {
+                    currentCart.push({ ...matchedProduct, id: Number(targetProductId), quantity: 1 });
+                }
+
+                cart = currentCart;
+                localStorage.setItem('winest_cart', JSON.stringify(cart));
+                if (typeof saveToCache === 'function') saveToCache();
+                if (typeof updateCartUI === 'function') updateCartUI();
+                syncFromCartState();
+            });
+
+            syncFromCartState();
+        });
+    </script>
+</body>
+</html>

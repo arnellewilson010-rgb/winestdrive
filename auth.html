@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winest Collection | Sign In</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --auth-bg-red: #4c0707;
+      --auth-bg-deep: #240505;
+      --auth-card-border: rgba(255,255,255,0.16);
+      --auth-glass: rgba(255,255,255,0.08);
+      --auth-gold: #dfb76c;
+      --auth-gold-deep: #a87e2d;
+      --auth-text: #ffffff;
+      --auth-muted: rgba(255,255,255,0.72);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, var(--auth-bg-red) 0%, #7b0f0f 30%, var(--auth-bg-deep) 100%);
+      color: var(--auth-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 420px;
+      height: 420px;
+      background: #6366f1;
+      top: -120px;
+      right: 10%;
+    }
+
+    body::after {
+      width: 500px;
+      height: 500px;
+      background: #db2777;
+      bottom: -120px;
+      left: 5%;
+    }
+
+    .auth-shell {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 440px);
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--auth-card-border);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.24);
+      border-radius: 22px;
+      padding: 28px 22px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand-row img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+    }
+
+    .brand-row h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      font-weight: 700;
+      padding: 12px 14px 10px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      border-bottom: 3px solid transparent;
+    }
+
+    .auth-tab.active {
+      background: transparent;
+      color: var(--auth-gold);
+      border-bottom-color: var(--auth-gold);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .input-group i {
+      color: rgba(255,255,255,0.7);
+      width: 18px;
+      text-align: center;
+    }
+
+    .input-group input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      color: #fff;
+      font-size: 0.98rem;
+    }
+
+    .input-group input::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--auth-gold);
+      color: #160d0d;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--auth-gold-deep);
+    }
+
+    .muted-text {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--auth-muted);
+    }
+
+    .forgot-password-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      margin-bottom: 0;
+      font-size: 0.82rem;
+      color: var(--auth-muted);
+    }
+
+    .forgot-password-row a {
+      color: var(--auth-gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .forgot-password-row a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-shell" id="auth-shell-card">
+    <div class="brand-row">
+      <img src="images/winest.png" alt="Winest logo" />
+      <h1>Winest Collection</h1>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" type="button" onclick="switchAuth('login')">Login</button>
+      <button class="auth-tab" type="button" onclick="switchAuth('register')">Sign Up</button>
+    </div>
+
+    <form id="login-form" class="auth-form" onsubmit="handleAuth(event, 'login')">
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="login-email" placeholder="Email Address" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="login-password" placeholder="Password" required />
+      </div>
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+
+    <p class="forgot-password-row">
+      <span>Forgot your password?</span>
+      <a href="reset-password.html">Reset</a>
+    </p>
+
+    <form id="register-form" class="auth-form hidden" onsubmit="handleAuth(event, 'register')">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="register-name" placeholder="Full Name" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="register-email" placeholder="Email Address" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-phone"></i>
+        <input type="tel" id="register-phone" placeholder="Phone Number" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="register-password" placeholder="Password" required />
+      </div>
+      <button type="submit" class="btn-primary">Create Account</button>
+    </form>
+
+    <p class="muted-text">Continue shopping after you sign in</p>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function isAuthenticated() {
+      try {
+        return localStorage.getItem('isLoggedIn') === 'true' && !!localStorage.getItem('winest_current_user');
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function switchAuth(type) {
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const loginTab = document.querySelector('.auth-tab.active');
+      const tabs = document.querySelectorAll('.auth-tab');
+
+      if (!loginForm || !registerForm) return;
+
+      const isLogin = type === 'login';
+      loginForm.classList.toggle('hidden', !isLogin);
+      registerForm.classList.toggle('hidden', isLogin);
+
+      tabs.forEach((tab) => {
+        const targetIsLogin = tab.textContent.trim().toLowerCase() === 'login';
+        tab.classList.toggle('active', isLogin ? targetIsLogin : !targetIsLogin);
+      });
+    }
+
+    async function handleAuth(event, type) {
+      event.preventDefault();
+
+      if (type === 'register') {
+        const name = document.getElementById('register-name').value.trim();
+        const email = document.getElementById('register-email').value.trim().toLowerCase();
+        const phone = document.getElementById('register-phone').value.trim();
+        const password = document.getElementById('register-password').value;
+
+        if (!name || !email || !phone || !password) {
+          alert('Please complete all fields to create your account.');
+          return;
+        }
+
+        try {
+          const response = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, phone, password })
+          });
+
+          const result = await response.json();
+          if (!response.ok) {
+            alert(result.message || 'Registration failed.');
+            return;
+          }
+
+          event.target.reset();
+          switchAuth('login');
+          alert(result.message || 'Registration successful! You can now log in with your credentials.');
+        } catch (error) {
+          console.error('Registration failed:', error);
+          alert('Registration failed. Please check the server and try again.');
+        }
+        return;
+      }
+
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+          alert(result.message || 'Access denied! Incorrect email or password.');
+          return;
+        }
+
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('winest_current_user', JSON.stringify({
+          id: result.user.id,
+          name: result.user.name,
+          email: result.user.email,
+          phone: result.user.phone
+        }));
+        event.target.reset();
+
+        const redirectPage = new URLSearchParams(window.location.search).get('return') || 'index.html';
+        window.location.href = redirectPage === 'auth.html' ? 'index.html' : redirectPage;
+      } catch (error) {
+        console.error('Login failed:', error);
+        alert('Login failed. Please check the server and try again.');
+      }
+    }
+
+    if (isAuthenticated()) {
+      window.location.href = 'index.html';
+    } else {
+      switchAuth('login');
+    }
+  </script>
+</body>
+</html>

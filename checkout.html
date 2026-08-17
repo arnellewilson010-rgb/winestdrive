@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winest Collection | Checkout</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html {
+            background: linear-gradient(135deg, hsl(0, 94%, 21%) 0%, hsl(0, 93%, 24%) 50%, hsl(0, 97%, 24%) 100%);
+            min-height: 100%;
+        }
+        body {
+            background: transparent;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .bg-circles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+        }
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            background: #6366f1;
+            top: -10%;
+            right: 10%;
+        }
+        .circle-2 {
+            width: 500px;
+            height: 500px;
+            background: #db2777;
+            bottom: -10%;
+            left: 5%;
+        }
+        .checkout-page {
+            min-height: 100vh;
+            padding: 110px 20px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .checkout-card {
+            width: min(1180px, 100%);
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: visible;
+        }
+        .checkout-header {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 16px;
+            padding: 0 0 20px;
+            border: none;
+            background: transparent;
+        }
+        .checkout-title-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-left: 8px;
+        }
+        .checkout-title-block h1 {
+            margin: 0;
+            font-size: clamp(1.7rem, 2vw, 2.2rem);
+            letter-spacing: 0.02em;
+            color: var(--accent-gold);
+        }
+        .checkout-title-block p {
+            display: none;
+            margin: 0;
+            color: rgba(255,255,255,0.82);
+            line-height: 1.6;
+            max-width: 560px;
+        }
+        .back-store-btn {
+            background: rgba(255,255,255,0.06);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 8px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .checkout-trust-pill {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.06);
+            color: #f4d47d;
+            white-space: nowrap;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .checkout-main-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+            gap: 30px;
+        }
+        .checkout-main-panel {
+            padding: 0;
+            border-right: 1px solid rgba(255,255,255,0.08);
+            padding-right: 18px;
+        }
+        .checkout-sidebar {
+            padding: 0 0 0 18px;
+            margin-left: 10px;
+            background: transparent;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        .checkout-section-card {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            margin-bottom: 18px;
+        }
+        .checkout-section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 16px;
+            letter-spacing: 0.02em;
+        }
+        .checkout-summary-card strong,
+        .checkout-summary-card .checkout-item-details strong,
+        .checkout-summary-card .total-summary span {
+            color: var(--accent-gold);
+        }
+        .summary-subtext {
+            color: rgba(255,255,255,0.78);
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        .checkout-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .checkout-item {
+            display: grid;
+            grid-template-columns: 78px minmax(0, 1fr);
+            gap: 12px;
+            align-items: center;
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 12px;
+            border-radius: 14px;
+        }
+        .checkout-item img {
+            width: 78px;
+            height: 78px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .checkout-item-details {
+            display: grid;
+            gap: 4px;
+        }
+        .checkout-item-details strong {
+            font-size: 0.95rem;
+        }
+        .checkout-item-details small {
+            color: rgba(255,255,255,0.7);
+        }
+        .total-summary {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            left: 10px;
+        }
+        .total-summary span {
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        .total-summary strong {
+            font-size: 1.25rem;
+            color: var(--accent-gold);
+            transform: translateX(6px);
+        }
+        .checkout-form-card {
+            margin-bottom: 0;
+            padding: 0;
+            background: transparent;
+            border: none;
+        }
+        .checkout-form-card form {
+            background: transparent;
+        }
+        .checkout-form-card .input-group {
+            margin-bottom: 16px;
+        }
+        .checkout-form-card label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.85);
+            font-weight: 600;
+        }
+        .checkout-form-card input,
+        .checkout-form-card select,
+        .checkout-form-card textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.14);
+            background: #ffffff;
+            color: #111111;
+            outline: none;
+        }
+        .checkout-form-card textarea {
+            min-height: 112px;
+            resize: vertical;
+        }
+        .checkout-form-card input::placeholder,
+        .checkout-form-card textarea::placeholder {
+            color: rgba(17, 17, 17, 0.6);
+        }
+        .checkout-action-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        .btn-primary.checkout-submit {
+            width: auto;
+            padding: 14px 28px;
+            border-radius: 999px;
+        }
+        .empty-checkout-banner {
+            padding: 28px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.05);
+            text-align: center;
+        }
+        .empty-checkout-banner strong {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        .empty-checkout-banner button {
+            margin-top: 14px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            cursor: pointer;
+        }
+        @media (max-width: 900px) {
+            .checkout-header {
+                flex-direction: column;
+            }
+            .checkout-main-shell {
+                grid-template-columns: 1fr;
+            }
+            .checkout-main-panel {
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.12);
+            }
+            .checkout-sidebar {
+                position: static;
+            }
+            .checkout-action-row {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+     <div class="bg-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <div class="checkout-page">
+        <div class="checkout-card">
+            <div class="checkout-header">
+                <button onclick="if (document.referrer && document.referrer.includes(window.location.host)) { history.back(); } else { window.location.href='index.html'; }" class="back-store-btn">&larr; Back</button>
+                <div class="checkout-title-block">
+                    <h1>Checkout</h1>
+                </div>
+                <div class="checkout-trust-pill">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure checkout</span>
+                </div>
+            </div>
+
+            <div id="checkout-main-content" class="checkout-main-shell">
+                <div class="checkout-main-panel">
+                    <div class="checkout-section-card checkout-form-card">
+                        <div class="checkout-section-title">Contact & delivery details</div>
+                        <form id="checkout-form">
+                            <div class="input-group">
+                                <label for="checkout-name">Full Name</label>
+                                <input type="text" id="checkout-name" placeholder="Your full name" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="checkout-phone">Mobile Number</label>
+                                <input type="tel" id="checkout-phone" placeholder="e.g. 0541234567" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="checkout-email">Email Address</label>
+                                <input type="email" id="checkout-email" placeholder="you@example.com">
+                            </div>
+                            <div class="input-group">
+                                <label for="checkout-address">Delivery Address</label>
+                                <input type="text" id="checkout-address" placeholder="Street, town, landmark" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="checkout-notes">Delivery Instructions</label>
+                                <textarea id="checkout-notes" placeholder="Leave special instructions (optional)"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="checkout-sidebar">
+                    <div class="checkout-section-card checkout-summary-card">
+                        <div class="checkout-section-title">Order summary</div>
+                        <div class="summary-subtext" id="checkout-summary-text">Loading order...</div>
+                        <div class="checkout-items-list" id="checkout-items-list"></div>
+                        <div class="total-summary">
+                            <span>Total Payable</span>
+                            <strong id="checkout-total">GH₵ 0.00</strong>
+                        </div>
+                        <button type="submit" form="checkout-form" class="btn-primary checkout-submit">Confirm & Pay</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="checkout-empty-message" class="empty-checkout-banner hidden">
+                <strong>No checkout order found</strong>
+                <p>Please add items to the cart or click Buy Now on a product before checking out.</p>
+                <button onclick="window.location.href='index.html'">Return to Store</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const PAYSTACK_PUBLIC_KEY = 'pk_live_8d64bcc0fa0225362e23b14e08d5b8bd4cff8ec8';
+        const CHECKOUT_PAYLOAD_KEY = 'winest_checkout_payload';
+        const ORDER_STATE_KEY = 'winest_order_state';
+
+        function formatCurrency(value) {
+            return `GH₵ ${parseFloat(value).toFixed(2)}`;
+        }
+
+        function generateTrackingNumber() {
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const prefix = letters[Math.floor(Math.random() * letters.length)] + letters[Math.floor(Math.random() * letters.length)];
+            let digits = '';
+            for (let i = 0; i < 11; i++) digits += Math.floor(Math.random() * 10);
+            return `${prefix}${digits}`;
+        }
+
+        function getFallbackCheckoutPayload() {
+            try {
+                const rawCart = JSON.parse(localStorage.getItem('winest_cart') || '[]');
+                const cartItems = Array.isArray(rawCart) ? rawCart : [];
+                return {
+                    mode: 'cart',
+                    items: cartItems.map(item => ({
+                        id: item.id,
+                        name: item.name,
+                        price: Number(item.price) || 0,
+                        quantity: Number(item.quantity) || 1,
+                        category: item.category || 'general',
+                        image: item.image || 'images/winest.png',
+                        selectedSize: item.selectedSize || '',
+                        selectedColor: item.selectedColor || ''
+                    }))
+                };
+            } catch (error) {
+                return { mode: 'cart', items: [] };
+            }
+        }
+
+        function getCheckoutPayload() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(CHECKOUT_PAYLOAD_KEY) || 'null');
+                if (stored && Array.isArray(stored.items) && stored.items.length > 0) {
+                    return stored;
+                }
+                return getFallbackCheckoutPayload();
+            } catch (error) {
+                return getFallbackCheckoutPayload();
+            }
+        }
+
+        function getCurrentUserDiscountKey() {
+            const rawUser = localStorage.getItem('winest_current_user');
+            if (!rawUser) return 'guest';
+
+            try {
+                const parsedUser = JSON.parse(rawUser);
+                const identity = parsedUser.email || parsedUser.username || parsedUser.name || 'guest';
+                return String(identity).toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            } catch (error) {
+                return 'guest';
+            }
+        }
+
+        function getCheckoutDiscountState() {
+            const userKey = getCurrentUserDiscountKey();
+            const activeValue = localStorage.getItem(`winest_discount_active_${userKey}`);
+            const expiryValue = Number(localStorage.getItem(`winest_discount_expiry_${userKey}`) || 0);
+
+            return {
+                active: activeValue === 'true' && Date.now() < expiryValue,
+                usedCode: localStorage.getItem(`winest_discount_used_code_${userKey}`) || ''
+            };
+        }
+
+        function getCheckoutDiscountAmount(subtotal) {
+            return getCheckoutDiscountState().active ? subtotal * 0.05 : 0;
+        }
+
+        function showEmptyState() {
+            document.getElementById('checkout-main-content').classList.add('hidden');
+            document.getElementById('checkout-empty-message').classList.remove('hidden');
+        }
+
+        function renderCheckoutSummary(payload) {
+            const itemList = document.getElementById('checkout-items-list');
+            const totalNode = document.getElementById('checkout-total');
+            const summaryText = document.getElementById('checkout-summary-text');
+            if (!payload || !Array.isArray(payload.items) || payload.items.length === 0) {
+                showEmptyState();
+                return;
+            }
+
+            itemList.innerHTML = '';
+            let subtotal = 0;
+
+            payload.items.forEach(item => {
+                const itemTotal = (parseFloat(item.price) || 0) * (item.quantity || 1);
+                subtotal += itemTotal;
+                const node = document.createElement('div');
+                node.className = 'checkout-item';
+                node.innerHTML = `
+                    <img src="${item.image || 'images/winest.png'}" alt="${item.name}">
+                    <div class="checkout-item-details">
+                        <strong>${item.name}</strong>
+                        <small>Qty: ${item.quantity || 1}</small>
+                        <small>Price: ${formatCurrency(item.price)}</small>
+                        ${item.selectedSize ? `<small>Size: ${item.selectedSize}</small>` : ''}
+                        ${item.selectedColor ? `<small>Color: ${item.selectedColor}</small>` : ''}
+                    </div>
+                `;
+                itemList.appendChild(node);
+            });
+
+            const discountState = getCheckoutDiscountState();
+            const discountAmount = getCheckoutDiscountAmount(subtotal);
+            const total = subtotal - discountAmount;
+            const discountLine = discountState.active
+                ? `<div style="margin-top: 10px; color: #4ade80; font-size: 0.9rem;">5% promo applied via ${discountState.usedCode || 'redeemed code'}.</div>`
+                : '';
+
+            totalNode.textContent = formatCurrency(total);
+            summaryText.innerHTML = `You are checking out ${payload.items.length} item(s). Subtotal is <strong style="color: var(--accent-gold);">${formatCurrency(subtotal)}</strong>.${discountLine}`;
+        }
+
+        async function saveOrderBackend(order) {
+            if (!window.fetch) return false;
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(order)
+                });
+                return response.ok;
+            } catch (error) {
+                return false;
+            }
+        }
+
+        function saveOrderLocal(order) {
+            const stored = localStorage.getItem(ORDER_STATE_KEY);
+            const state = stored ? JSON.parse(stored) : { all: [], pay: [], receive: [] };
+            state.receive = state.receive || [];
+            state.receive.push(order);
+            localStorage.setItem(ORDER_STATE_KEY, JSON.stringify(state));
+        }
+
+        async function persistOrder(order) {
+            saveOrderLocal(order);
+
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(order)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to save order to backend');
+                }
+            } catch (error) {
+                console.warn('Checkout order backup to backend failed:', error);
+            }
+        }
+
+        function showAlert(message) {
+            alert(message);
+        }
+
+        function getOrderTotal() {
+            const payload = getCheckoutPayload();
+            if (!payload || !Array.isArray(payload.items)) return 0;
+            const subtotal = payload.items.reduce((sum, item) => sum + ((parseFloat(item.price) || 0) * (item.quantity || 1)), 0);
+            return subtotal - getCheckoutDiscountAmount(subtotal);
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const payload = getCheckoutPayload();
+            if (!payload || !Array.isArray(payload.items) || payload.items.length === 0) {
+                showEmptyState();
+                return;
+            }
+
+            const name = document.getElementById('checkout-name').value.trim();
+            const phone = document.getElementById('checkout-phone').value.trim();
+            const email = document.getElementById('checkout-email').value.trim() || 'customer@winestcollection.com';
+            const address = document.getElementById('checkout-address').value.trim();
+            const notes = document.getElementById('checkout-notes').value.trim();
+
+            if (!name || !phone || !address) {
+                showAlert('Please fill in all required delivery fields.');
+                return;
+            }
+
+            if (typeof PaystackPop === 'undefined') {
+                showAlert('Paystack payment is not ready right now. Please refresh the page and try again.');
+                return;
+            }
+
+            const amount = getOrderTotal();
+            const handler = PaystackPop.setup({
+                key: PAYSTACK_PUBLIC_KEY,
+                email,
+                amount: Math.round(amount * 100),
+                currency: 'GHS',
+                metadata: {
+                    custom_fields: [
+                        { display_name: 'Customer Name', variable_name: 'customer_name', value: name },
+                        { display_name: 'Mobile Number', variable_name: 'customer_phone', value: phone },
+                        { display_name: 'Delivery Address', variable_name: 'delivery_address', value: address }
+                    ]
+                },
+                channels: ['mobile_money', 'card'],
+                callback: function(transaction) {
+                    const orderId = 'REC-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+                    const purchaseTime = Date.now();
+                    const order = {
+                        orderId,
+                        items: payload.items,
+                        amountPaid: amount,
+                        purchaseDate: purchaseTime,
+                        status: 0,
+                        trackingNumber: generateTrackingNumber(),
+                        customerName: name,
+                        customerPhone: phone,
+                        customerEmail: email,
+                        deliveryAddress: address,
+                        deliveryNotes: notes,
+                        paymentReference: transaction.reference,
+                        mode: payload.mode || 'cart'
+                    };
+
+                    persistOrder(order);
+                    localStorage.removeItem(CHECKOUT_PAYLOAD_KEY);
+                    showAlert('Payment successful! Your order has been saved.');
+                    window.location.href = 'index.html';
+                },
+                onClose: function() {
+                    showAlert('Payment window closed. Your order has not been completed yet.');
+                }
+            });
+            handler.openIframe();
+        });
+
+        function hydrateCheckoutSummaryOnLoad() {
+            const payload = getCheckoutPayload();
+            if (!payload || !Array.isArray(payload.items) || payload.items.length === 0) {
+                showEmptyState();
+                return;
+            }
+            renderCheckoutSummary(payload);
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', hydrateCheckoutSummaryOnLoad);
+        } else {
+            hydrateCheckoutSummaryOnLoad();
+        }
+    </script>
+
+    <script>
+        (function () {
+            function getStoredCheckoutPayload() {
+                try {
+                    const stored = JSON.parse(localStorage.getItem('winest_checkout_payload') || 'null');
+                    if (stored && Array.isArray(stored.items) && stored.items.length > 0) {
+                        return stored;
+                    }
+                    const cart = JSON.parse(localStorage.getItem('winest_cart') || '[]');
+                    return {
+                        mode: 'cart',
+                        items: Array.isArray(cart) ? cart.map(item => ({
+                            id: item.id,
+                            name: item.name,
+                            price: Number(item.price) || 0,
+                            quantity: Number(item.quantity) || 1,
+                            category: item.category || 'general',
+                            image: item.image || 'images/winest.png',
+                            selectedSize: item.selectedSize || '',
+                            selectedColor: item.selectedColor || ''
+                        })) : []
+                    };
+                } catch (error) {
+                    return { mode: 'cart', items: [] };
+                }
+            }
+
+            function renderCheckoutPanel() {
+                const payload = getStoredCheckoutPayload();
+                const summaryText = document.getElementById('checkout-summary-text');
+                const list = document.getElementById('checkout-items-list');
+                const totalNode = document.getElementById('checkout-total');
+                const main = document.getElementById('checkout-main-content');
+                const emptyState = document.getElementById('checkout-empty-message');
+
+                if (!payload || !Array.isArray(payload.items) || payload.items.length === 0) {
+                    if (main) main.classList.add('hidden');
+                    if (emptyState) emptyState.classList.remove('hidden');
+                    return;
+                }
+
+                if (main) main.classList.remove('hidden');
+                if (emptyState) emptyState.classList.add('hidden');
+
+                list.innerHTML = '';
+                let subtotal = 0;
+
+                payload.items.forEach((item) => {
+                    const quantity = Number(item.quantity) || 1;
+                    const price = Number(item.price) || 0;
+                    subtotal += price * quantity;
+
+                    const itemNode = document.createElement('div');
+                    itemNode.className = 'checkout-item';
+                    itemNode.innerHTML = `
+                        <img src="${item.image || 'images/winest.png'}" alt="${item.name}">
+                        <div class="checkout-item-details">
+                            <strong>${item.name}</strong>
+                            <small>Qty: ${quantity}</small>
+                            <small>Price: GH₵ ${price.toFixed(2)}</small>
+                            ${item.selectedSize ? `<small>Size: ${item.selectedSize}</small>` : ''}
+                            ${item.selectedColor ? `<small>Color: ${item.selectedColor}</small>` : ''}
+                        </div>
+                    `;
+                    list.appendChild(itemNode);
+                });
+
+                summaryText.innerHTML = `You are checking out ${payload.items.length} item(s). Subtotal is <strong style="color: var(--accent-gold);">GH₵ ${subtotal.toFixed(2)}</strong>.`;
+                totalNode.textContent = `GH₵ ${subtotal.toFixed(2)}`;
+            }
+
+            renderCheckoutPanel();
+        })();
+    </script>
+</body>
+</html>

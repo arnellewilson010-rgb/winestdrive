@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winest Collection | Favorites</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-start: hsl(0, 94%, 21%);
+      --bg-mid: hsl(0, 93%, 24%);
+      --bg-end: hsl(0, 97%, 24%);
+      --card-bg: rgba(255,255,255,0.08);
+      --line: rgba(255,255,255,0.15);
+      --text: #fff;
+      --muted: rgba(255,255,255,0.8);
+      --gold: #ffb703;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; font-family: Arial, sans-serif; background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%); color: var(--text); }
+    .page-shell { max-width: 1200px; margin: 90px auto 40px; padding: 0 20px 30px; }
+    .back-btn, .cta-btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; font-weight: 700; }
+    .back-btn { color: var(--text); background: rgba(255,255,255,0.06); border: 1px solid var(--line); }
+    .cta-btn { background: var(--gold); color: #221400; }
+    .page-header { display: flex; align-items: center; gap: 16px; margin: 12px 0 18px; }
+    .page-header h1 { margin: 0; font-size: clamp(1.8rem,3vw,2.6rem); }
+    p { color: var(--muted); margin: 0 0 24px; line-height: 1.6; }
+    .items { display: grid; gap: 18px; }
+    .item {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 18px 16px; display: flex; align-items: center; gap: 16px; position: relative;
+    }
+    .item img { width: 130px; height: 130px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); flex-shrink: 0; }
+    .item-content { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .item-content strong { font-size: 1.05rem; }
+    .tag { display: inline-block; width: fit-content; margin-top: 4px; padding: 6px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; color: var(--gold); background: rgba(255,183,3,0.1); border: 1px solid rgba(255,183,3,0.2); }
+    .favorite-delete-btn {
+      border: none; background: rgba(255, 87, 87, 0.12); color: #ff6b6b; width: 44px; height: 44px; border-radius: 12px; cursor: pointer; font-size: 1.1rem; margin-left: auto;
+    }
+    .favorite-delete-btn:hover { background: rgba(255, 87, 87, 0.18); }
+    @media (max-width: 640px) { .nav-actions { display: none; } .item { align-items: flex-start; } .item img { width: 100px; height: 100px; } }
+  </style>
+</head>
+<body>
+  <div class="bg-circles" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none;">
+    <div class="circle circle-1" style="background:#6366f1;width:400px;height:400px;top:-10%;right:10%;left:auto;bottom:auto;filter:blur(80px);opacity:0.4;border:none;border-radius:50%;position:absolute;z-index:0;"></div>
+    <div class="circle circle-2" style="background:#db2777;width:500px;height:500px;bottom:-10%;left:5%;top:auto;right:auto;filter:blur(80px);opacity:0.4;border:none;border-radius:50%;position:absolute;z-index:0;"></div>
+  </div>
+  <div class="page-shell">
+    <div class="page-header">
+      <a class="back-btn" href="index.html" data-i18n="backToStore"><i class="fas fa-arrow-left"></i> Back to Store</a>
+      <h1 data-i18n="pageFavorites">Saved Favorites</h1>
+    </div>
+    <p>Your most-loved items are saved here so you can come back and buy anytime.</p>
+
+      <div class="items" id="favorites-page-items"></div>
+
+      <a class="cta-btn" href="index.html" style="margin-top: 22px;">Continue Shopping</a>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

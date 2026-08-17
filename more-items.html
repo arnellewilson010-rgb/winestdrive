@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winest Collection | More Items</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, hsl(0, 94%, 21%) 0%, hsl(0, 93%, 24%) 50%, hsl(0, 97%, 24%) 100%);
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .more-items-page {
+      max-width: 1280px;
+      margin: 120px auto 50px;
+      padding: 0 20px 30px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+      letter-spacing: 0.02em;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .page-subtitle {
+      margin: 0 0 20px;
+      color: rgba(255,255,255,0.8);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .catalog-toolbar {
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .search-result-summary {
+      margin-bottom: 18px;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.9rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .pagination-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      color: rgba(255,255,255,0.8);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .page-arrow-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .page-arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 640px) {
+      .more-items-page {
+        margin-top: 100px;
+      }
+      .catalog-toolbar {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-circles" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none;">
+    <div class="circle circle-1" style="background:#6366f1;width:400px;height:400px;top:-10%;right:10%;left:auto;bottom:auto;filter:blur(80px);opacity:0.4;border:none;border-radius:50%;position:absolute;z-index:0;"></div>
+    <div class="circle circle-2" style="background:#db2777;width:500px;height:500px;bottom:-10%;left:5%;top:auto;right:auto;filter:blur(80px);opacity:0.4;border:none;border-radius:50%;position:absolute;z-index:0;"></div>
+  </div>
+  <div class="more-items-page">
+    <div class="page-header">
+      <a class="back-btn" href="index.html"><i class="fas fa-arrow-left"></i> Back to Store</a>
+      <h1>More Items</h1>
+    </div>
+
+    <p class="page-subtitle">Browse the full Winest Collection in one place. Every item behaves the same way as the main storefront cards, including add-to-cart, favorites, product details, and quick checkout.</p>
+
+    <div class="catalog-toolbar">
+      <div class="catalog-badge">All Products</div>
+    </div>
+
+    <div id="search-result-summary" class="search-result-summary hidden"></div>
+    <div class="product-grid" id="product-grid-container"></div>
+
+    <div class="pagination-footer">
+      <div class="pagination-counter" id="pagination-text">Page 1 out of 1</div>
+      <div class="pagination-controls">
+        <button id="prev-page-btn" class="page-arrow-btn" onclick="changePage(-1)" disabled>
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="next-page-btn" class="page-arrow-btn" onclick="changePage(1)">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winest Collection | Premium Clothing & Accessories</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+html {
+    background: linear-gradient(135deg, hsl(0, 94%, 21%) 0%, hsl(0, 93%, 24%) 50%, hsl(0, 97%, 24%) 100%);
+    min-height: 100%;
+}
+body {
+    background: transparent;
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* BACKGROUND VECTOR EFFECTS */
+.bg-circles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    z-index: 0;
+}
+.circle-1 {
+    width: 400px;
+    height: 400px;
+    background: #6366f1;
+    top: -10%;
+    right: 10%;
+}
+.circle-2 {
+    width: 500px;
+    height: 500px;
+    background: #db2777;
+    bottom: -10%;
+    left: 5%;
+}
+
+       /* Orange Favorite Style Override */
+        .fav-toggle-btn.orange-favorited {
+            color: #ff9800 !important;
+            text-shadow: 0 0 8px rgba(255, 152, 0, 0.6);
+        }
+        
+        /* Interactive Image Pop-out Lightbox Layout Structure */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(15px);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .lightbox-card {
+            position: relative;
+            max-width: 85%;
+            max-height: 85%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(143, 142, 142, 0.058);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            display: block;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: rgba(150, 150, 150, 0.059);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 2rem;
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 3100;
+        }
+        .lightbox-close:hover {
+            background: #ff4d4d;
+        }
+
+        /* Order Hub Item Layout & Spacing Wrapper */
+        .order-item-selection-wrapper {
+            display: flex !important;
+            align-items: center !important; /* Vertically dead-centers the circle beside the item */
+            gap: 12px !important; /* Adds uniform spacing before the card content */
+            width: 100% !important;
+            margin-bottom: 12px;
+        }
+
+        /* Small & Compact Selection Circles - Applied for To Pay & To Receive Options */
+        .bulk-select-circle-btn {
+            width: 18px !important;  /* Perfect small scale size footprint */
+            height: 18px !important; /* Locks dimensions to guarantee an exact square foundation */
+            border-radius: 50% !important; /* Forces the item border path into a flawless circle shape */
+            border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+            cursor: pointer;
+            display: inline-flex !important; /* Ensures the inside icon aligns center on mobile devices */
+            align-items: center !important;
+            justify-content: center !important;
+            flex-shrink: 0 !important; /* CRITICAL: Prevents long text titles from squishing or altering the circle */
+            transition: all 0.2s ease;
+        }
+
+        /* Selected State Styling Override */
+        .bulk-select-circle-btn.selected {
+            background: #4caf50 !important;
+            border-color: #4caf50 !important;
+            box-shadow: 0 0 6px rgba(76, 175, 80, 0.5) !important;
+        }
+
+        /* Downscaled Checkmark Indicator to fit perfectly inside the 18px Circle */
+        .bulk-select-circle-btn.selected::after {
+            content: "\f00c" !important;
+            font-family: "Font Awesome 5 Free", "Font Awesome 6 Free" !important;
+            font-weight: 900 !important;
+            color: white !important;
+            font-size: 0.6rem !important; /* Scales down the font check symbol cleanly */
+        }
+
+        /* Bulk Payment and Bottom Navigation Layout Adjustments */
+        .bulk-pay-sticky-footer {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .pay-now-action-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        .pay-now-action-btn:hover {
+            background: #45a049;
+        }
+
+        /* Background Dynamic Decorative Elements */
+        .bg-circles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+        }
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            background: #6366f1;
+            top: -10%;
+            right: 10%;
+        }
+        .circle-2 {
+            width: 500px;
+            height: 500px;
+            background: #db2777;
+            bottom: -10%;
+            left: 5%;
+        }
+        #chat-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #1a1a1a; z-index: 9999; display: flex; flex-direction: column;
+}
+   </style>
+
+</head>
+<body>
+      <div class="bg-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <section id="auth-section" class="auth-container">
+        <div class="glass-card auth-card">
+            <h2 data-i18n="authTitle">Winest Collection</h2>
+            
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active" onclick="switchAuth('login')" data-i18n="tabLogin">Login</button>
+                <button id="tab-register" class="auth-tab" onclick="switchAuth('register')" data-i18n="tabRegister">Register</button>
+            </div>
+
+            <form id="login-form" onsubmit="handleAuth(event, 'login')">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input id="login-email" type="email" data-i18n-placeholder="loginEmailPlaceholder" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input id="login-password" type="password" data-i18n-placeholder="loginPasswordPlaceholder" placeholder="Password" required>
+                </div>
+                <button id="login-submit-btn" type="submit" class="btn-primary" data-i18n="btnSignIn">Sign In</button>
+            </form>
+
+            <p class="forgot-password-link">
+                <span>Forgot your password?</span>
+                <a href="reset-password.html">Reset</a>
+            </p>
+
+            <form id="register-form" class="hidden" onsubmit="handleAuth(event, 'register')">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input id="register-name" type="text" data-i18n-placeholder="registerNamePlaceholder" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input id="register-email" type="email" data-i18n-placeholder="registerEmailPlaceholder" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input id="register-phone" type="tel" data-i18n-placeholder="registerPhonePlaceholder" placeholder="Phone Number (e.g. 054...)" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input id="register-password" type="password" data-i18n-placeholder="registerPasswordPlaceholder" placeholder="Password" required>
+                </div>
+                <button id="register-submit-btn" type="submit" class="btn-primary" data-i18n="btnCreateAccount">Create Account</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="main-app" class="hidden">
+        <header class="glass-navbar">
+            <div class="logo-container">
+                 <button id="menu-btn" class="menu-btn" aria-label="Open Menu">
+                    <span aria-hidden="true">&#9776;</span>
+                    <span id="menu-notification-badge" class="notification-badge hidden">0</span>
+                </button>
+                <img src="images/winest.png" alt="Winest Collection Logo" class="nav-logo">
+                <span class="brand-name">Winest Collection</span>
+            </div>
+
+            <div class="top-search-wrapper">
+                <div class="top-search-box">
+                    <i class="fas fa-search top-search-icon"></i>
+                    <input id="top-nav-search" type="text" placeholder="Search for items..." oninput="handleTextSearch(); updateLiveSearchSummary();" onkeydown="if (event.key === 'Enter') { event.preventDefault(); triggerTopNavigationSearch(); }">
+                </div>
+            </div>
+
+            <nav class="nav-actions">
+                <div class="group-actions">
+                    <div class="order-icon-wrapper">
+                        <button class="nav-btn" onclick="togglePanel('favorites-panel')" title="Favorites" data-i18n-title="tooltipFavorites">
+                            <i class="fas fa-star"></i> <span id="fav-count">0</span>
+                        </button>
+                        <span class="order-tooltip" data-i18n="tooltipFavorites">Favorites</span>
+                    </div>
+                    <div class="order-icon-wrapper">
+                        <button class="nav-btn" onclick="togglePanel('cart-panel')" title="Cart" data-i18n-title="tooltipCart">
+                            <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span>
+                        </button>
+                        <span class="order-tooltip" data-i18n="tooltipCart">Cart</span>
+                    </div>
+                    
+                    <div class="order-icon-wrapper">
+                        <button class="nav-btn box-order-btn" onclick="openOrdersPage()" data-i18n-title="tooltipOrders">
+                            <i class="fas fa-box"></i>
+                        </button>
+                        <span class="order-tooltip" data-i18n="tooltipOrders">My Orders</span>
+                    </div>
+                </div>
+                
+                <div class="profile-menu-container">
+                    <div class="order-icon-wrapper">
+                        <button class="avatar-btn" onclick="toggleProfileMenu(event)" title="Profile" style="padding: 0; background: transparent; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                            <img id="nav-profile-avatar" src="images/default-profile.jpg" alt="Profile" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: center; border: 1px solid rgba(255,255,255,0.3);" onerror="this.src='images/default-profile.jpg'">
+                        </button>
+                        <span class="order-tooltip">Profile</span>
+                    </div>
+                    
+                    <div id="profile-dropdown" class="profile-dropdown-card hidden">
+                        <div id="dropdown-main-view">
+                            <div class="dropdown-item" onclick="showSubMenu('profile-submenu')">
+                                <i class="fas fa-user-cog"></i> <span data-i18n="menuMyProfile">My Profile</span>
+                            </div>
+                            <div class="dropdown-item" onclick="showSubMenu('language-submenu')">
+                                <i class="fas fa-language"></i> <span data-i18n="menuLanguage">Language</span>
+                            </div>
+                            <div class="dropdown-item" onclick="showSubMenu('display-submenu')">
+                                <i class="fas fa-paint-brush"></i> <span data-i18n="menuDisplayMode">Display Mode</span>
+                            </div>
+                            <hr class="dropdown-divider">
+                            <div class="dropdown-item logout-item" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> <span data-i18n="menuLogout">Logout</span>
+                            </div>
+                        </div>
+
+                        <div id="profile-submenu" class="dropdown-submenu-view hidden">
+    <div class="submenu-header" onclick="revertToMainDropdown()">
+        <i class="fas fa-arrow-left"></i> Back to Settings
+    </div>
+    <div class="submenu-content">
+        <div class="profile-pic-upload-section" style="text-align: center; margin-bottom: 15px; background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px;">
+            <img id="submenu-profile-preview" src="images/default-profile.jpg" alt="Preview" style="width: 65px; height: 65px; border-radius: 50%; object-fit: cover; object-position: center; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.2);" onerror="this.src='images/default-profile.jpg'">
+            <label for="profile-avatar-file-input" style="display: block; font-size: 0.75rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 4px; cursor: pointer; transition: background 0.2s; max-width: fit-content; margin: 0 auto;">
+                <i class="fas fa-camera" style="margin-right: 4px;"></i> Upload Picture
+            </label>
+            <input type="file" id="profile-avatar-file-input" accept="image/*" style="display: none;" onchange="executeProfileImageSerialization(event)">
+        </div>
+
+        <div class="info-group">
+            <label>Account Holder Name</label>
+            <input type="text" id="profile-edit-name" readonly>
+        </div>
+        <div class="info-group">
+            <label>Current Password</label>
+            <input type="password" id="profile-edit-pass" placeholder="Password masked" readonly>
+            <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('profile-edit-pass')">Show</button>
+        </div>
+        <hr class="dropdown-divider">
+        <div class="info-group">
+            <label>New Secure Password</label>
+            <input type="password" id="profile-new-pass" placeholder="Enter new password">
+        </div>
+        <button class="btn-primary submenu-save-btn" onclick="updateAccountPassword()">Update Password</button>
+    </div>
+</div>
+
+                        <div id="language-submenu" class="dropdown-submenu-view hidden">
+                            <div class="submenu-header" onclick="revertToMainDropdown()">
+                                <i class="fas fa-arrow-left"></i> Back to Settings
+                            </div>
+                            <div class="submenu-content">
+                                <div class="dropdown-item" onclick="applyLanguageTranslation('en')">English (US)</div>
+                                <div class="dropdown-item" onclick="applyLanguageTranslation('fr')">Français (French)</div>
+                                <div class="dropdown-item" onclick="applyLanguageTranslation('es')">Español (Spanish)</div>
+                                <div class="dropdown-item" onclick="applyLanguageTranslation('tw')">Twi (Ghana)</div>
+                            </div>
+                        </div>
+
+                        <div id="display-submenu" class="dropdown-submenu-view hidden">
+                            <div class="submenu-header" onclick="revertToMainDropdown()">
+                                <i class="fas fa-arrow-left"></i> Back to Settings
+                            </div>
+                            <div class="submenu-content">
+                                <div class="dropdown-item" onclick="switchDisplayTheme('light')">
+                                    <i class="fas fa-sun"></i> Light Theme (Standard Glass)
+                                </div>
+                                <div class="dropdown-item" onclick="switchDisplayTheme('dark')">
+                                    <i class="fas fa-moon"></i> Dark Theme (Solid Midnight Black)
+                               </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="store-container" id="store-catalog-view">
+            <section class="hero-banner">
+                <span id="user-welcome" class="user-welcome-text"></span>
+                <h1>Discover Premium Fashion</h1>
+                <p>Browse our curated selection of business clothing, elegant bags, and luxury accessories.</p>
+            
+            </section>
+
+<div class="call-to-order">
+    Call to Order: 0547060730 / 0244460010
+</div>
+ 
+<div class="slider-container">
+    <div class="slider" data-slider-group="call-to-order"></div>
+</div>
+
+<!-- Flash Sales Header -->
+<div class="flash-sale-header">
+    <div class="title">
+        <i class="fa-solid fa-bolt" aria-hidden="true" style="margin-right:8px;"></i> <span>Flash Sales</span>
+    </div>
+    <div class="timer" id="flash-sale-countdown">TIME LEFT: --:--:--</div>
+    <a href="more-items.html" class="see-all" style="color: white;">See All</a>
+</div>
+
+<!-- Product Row (Scrollable) -->
+<div class="product-row">
+    <!-- Product Card 1 -->
+    <div class="product-card">
+        <img src="flashsale/IMG_0782.PNG" alt="Product">
+        <span class="discount">-5%</span>
+        <p>ARHANORY 3Pcs</p>
+        <h4 style="color: #a80f12;">GH₵ 120.00</h4>
+        <div class="progress-bar"><div class="fill" style="width: 70%;"></div></div>
+        <small>50 items left</small>
+    </div>
+    <!-- Add more product cards here -->
+     <div class="product-card">
+        <img src="flashsale/IMG_0783.JPG" alt="Product">
+        <span class="discount">-25%</span>
+        <p>TOUPHY Hoodie</p>
+        <h4 style="color: #a80f12;">GH₵ 90.00</h4>
+        <div class="progress-bar"><div class="fill" style="width: 20%;"></div></div>
+        <small>16 items left</small>
+    </div>
+
+    <div class="product-card">
+        <img src="flashsale/IMG_0784.JPG" alt="Product">
+        <span class="discount">-60%</span>
+        <p>Digital Clock</p>
+        <h4 style="color: #a80f12;">GH₵ 200.00</h4>
+        <div class="progress-bar"><div class="fill" style="width: 2%;"></div></div>
+        <small>1 items left</small>
+    </div>
+
+    <div class="product-card">
+        <img src="flashsale/IMG_0785.JPG" alt="Product">
+        <span class="discount">-5%</span>
+        <p>Heating Pad</p>
+        <h4 style="color: #a80f12;">GH₵ 100.00</h4>
+        <div class="progress-bar"><div class="fill" style="width: 40%;"></div></div>
+        <small>32 items left</small>
+    </div>
+
+    <div class="product-card">
+        <img src="flashsale/IMG_0786.JPG" alt="Product">
+        <span class="discount">-10%</span>
+        <p>Men's Sneakers</p>
+        <h4 style="color: #a80f12;">GH₵ 250.00</h4>
+        <div class="progress-bar"><div class="fill" style="width: 22%;"></div></div>
+        <small>8 items left</small>
+    </div>
+
+    <div class="product-card">
+        <img src="flashsale/IMG_0787.JPG" alt="Product">
+        <span class="discount">-20%</span>
+        <p>Mother's Day Gift</p>
+        <h4 style="color: #a80f12;">GH₵ 180.00</h4>
+        <div class="progress-bar"><div class="fill" style="width: 62%;"></div></div>
+        <small>64 items left</small>
+    </div>
+
+    <div class="product-card">
+        <img src="flashsale/IMG_0788.JPG" alt="Product">
+        <span class="discount">-15%</span>
+        <p>Power Bank 22.5</p>
+        <h4 style="color: #a80f12;">GH₵ 450.00</h4>
+        <div class="progress-bar"><div class="fill" style="width: 8%;"></div></div>
+        <small>6 items left</small>
+    </div>
+</div>
+
+<div class="Deal-day-header">
+    <div class="title">
+        <i class="fa-solid fa-tag" aria-hidden="true" style="margin-right:8px;"></i> <span>Deal of the Day</span>
+    </div>
+    <div class="timer" id="countdown">Up to 40% off</div>
+    <a href="more-items.html" class="see-all" style="color: white;">See All</a>
+</div>
+
+<!-- Product Row (Scrollable) -->
+<div class="product-row">
+    <!-- Product Card 1 -->
+    <div class="product-card">
+        <img src="dealday/IMG_0789.JPG" alt="Product">
+        <p>Electric Cooking...</p>
+        <h4 style="color: #a80f12;">GH₵ 450.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="images/ac.jpeg" alt="Product">
+        <p>1.5hp Hisense...</p>
+        <h4 style="color: #a80f12;">GH₵ 4,980.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="dealday/IMG_0790.PNG" alt="Product">
+        <p>Electric Spray...</p>
+        <h4 style="color: #a80f12;">GH₵ 649.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="dealday/IMG_0792.JPG" alt="Product">
+        <p>Lattafa Eclaire S...</p>
+        <h4 style="color: #a80f12;">GH₵ 120.00</h4>
+    </div>
+
+   <div class="product-card">
+        <img src="dealday/IMG_0793.JPG" alt="Product">
+        <p>Stainless Steel...</p>
+        <h4 style="color: #a80f12;">GH₵ 80.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="dealday/IMG_0794.JPG" alt="Product">
+        <p>8 in 1 Blender...</p>
+        <h4 style="color:#a80f12;">GH₵ 500.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="images/android-tv.jpeg" alt="Product">
+        <p>55inch Android...</p>
+        <h4 style="color: #a80f12;">GH₵ 4,600.00</h4>
+    </div>
+</div>
+
+<div class="exclusive-order">
+    <i class="fa-solid fa-crown" aria-hidden="true" style="margin-right:8px;"></i> Premium Service
+</div>
+ 
+<div class="slider1-container">
+    <div class="slider1" data-slider-group="premium"></div>
+</div>
+
+     <div class="category-glass-wrapper">
+        <button class="category-pill active" onclick="filterCatalogByCategory('all', this)" data-i18n="categoryAll">All Items</button>
+        <button class="category-pill" onclick="filterCatalogByCategory('fashion', this)" data-i18n="categoryFashion">Fashion</button>
+        <button class="category-pill" onclick="filterCatalogByCategory('bags', this)" data-i18n="categoryBags">Bags</button>
+        <button class="category-pill" onclick="filterCatalogByCategory('accessories', this)" data-i18n="categoryAccessories">Accessories</button>
+        <button class="category-pill" onclick="filterCatalogByCategory('machine', this)" data-i18n="categoryMachines">Machines</button>
+        <button class="category-pill" onclick="filterCatalogByCategory('skincare', this)" data-i18n="categorySkincare">Skincare</button>
+        <button class="category-pill" onclick="filterCatalogByCategory('health', this)" data-i18n="categoryHealth">Health</button>
+    </div>
+
+            <div class="search-section">
+
+                <div class="search-section">
+
+            <div class="search-wrapper">
+                <div class="glass-card search-bar-container">
+                    <div class="text-search-group">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="text-search" data-i18n-placeholder="searchPlace" placeholder="Search item by name..." oninput="handleTextSearch()">
+                    </div>
+                    
+                    <div class="search-divider"></div>
+                    
+                    <div class="image-search-group">
+                        <input type="file" id="image-search" accept="image/*" class="hidden-file-input" onchange="handleImageSearch(event)">
+                        <label for="image-search" class="image-search-label" id="upload-label">
+                            <i class="fas fa-camera"></i>
+                            <span data-i18n="searchByPhoto">Search by Photo</span>
+                        </label>
+                        <button id="clear-search" class="clear-search-btn hidden" onclick="resetSearch()">&times;</button>
+                    </div>
+                </div>
+                <div id="search-feedback" class="search-feedback hidden"></div>
+            </div>
+
+            <div class="discovery-slider-wrapper" style="margin: 20px 0; overflow-x: auto; white-space: nowrap; padding: 10px 5px; -webkit-overflow-scrolling: touch; display: flex; gap: 5px;">
+    <div class="discovery-hub-card active" onclick="filterCatalogByDiscoveryHub('recommended', this)" style="display: inline-block; min-width: 160px; padding: 12px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; flex-shrink: 0;">
+        <i class="fas fa-thumbs-up" style="color: #ff9800; font-size: 1.2rem; margin-bottom: 6px; display: block;"></i>
+        <span style="font-weight: bold; font-size: 0.85rem; color: #fff; display: block;">For You</span>
+        <small style="font-size: 0.65rem; color: rgba(255,255,255,0.6); display: block; margin-top: 2px;">Handpicked Choices</small>
+    </div>
+    <div class="discovery-hub-card" onclick="filterCatalogByDiscoveryHub('affordable', this)" style="display: inline-block; min-width: 160px; padding: 12px; background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; flex-shrink: 0;">
+        <i class="fas fa-tags" style="color: #4caf50; font-size: 1.2rem; margin-bottom: 6px; display: block;"></i>
+        <span style="font-weight: bold; font-size: 0.85rem; color: #fff; display: block;">Affordable Styles</span>
+        <small style="font-size: 0.65rem; color: rgba(255,255,255,0.6); display: block; margin-top: 2px;">Budget Friendly</small>
+    </div>
+    <div class="discovery-hub-card" onclick="filterCatalogByDiscoveryHub('trendy', this)" style="display: inline-block; min-width: 160px; padding: 12px; background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; flex-shrink: 0;">
+        <i class="fas fa-fire" style="color: #e91e63; font-size: 1.2rem; margin-bottom: 6px; display: block;"></i>
+        <span style="font-weight: bold; font-size: 0.85rem; color: #fff; display: block;">Trendy Choices</span>
+        <small style="font-size: 0.65rem; color: rgba(255,255,255,0.6); display: block; margin-top: 2px;">Hot This Season</small>
+    </div>
+    <div class="discovery-hub-card" onclick="filterCatalogByDiscoveryHub('essentials', this)" style="display: inline-block; min-width: 160px; padding: 12px; background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; flex-shrink: 0;">
+        <i class="fas fa-box-open" style="color: #2196f3; font-size: 1.2rem; margin-bottom: 6px; display: block;"></i>
+        <span style="font-weight: bold; font-size: 0.85rem; color: #fff; display: block;">Daily Essentials</span>
+        <small style="font-size: 0.65rem; color: rgba(255,255,255,0.6); display: block; margin-top: 2px;">Everyday Basics</small>
+    </div>
+    <div class="discovery-hub-card" onclick="filterCatalogByDiscoveryHub('premium', this)" style="display: inline-block; min-width: 160px; padding: 12px; background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; flex-shrink: 0;">
+        <i class="fas fa-crown" style="color: #ffd700; font-size: 1.2rem; margin-bottom: 6px; display: block;"></i>
+        <span style="font-weight: bold; font-size: 0.85rem; color: #fff; display: block;">Premium Choice</span>
+        <small style="font-size: 0.65rem; color: rgba(255,255,255,0.6); display: block; margin-top: 2px;">Luxury & Luxury</small>
+    </div>
+    <div class="discovery-hub-card" onclick="filterCatalogByDiscoveryHub('deals', this)" style="display: inline-block; min-width: 160px; padding: 12px; background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; flex-shrink: 0;">
+        <i class="fas fa-percent" style="color: #ff5722; font-size: 1.2rem; margin-bottom: 6px; display: block;"></i>
+        <span style="font-weight: bold; font-size: 0.85rem; color: #fff; display: block;">Unmissable Deals</span>
+        <small style="font-size: 0.65rem; color: rgba(255,255,255,0.6); display: block; margin-top: 2px;">Max Discounts</small>
+    </div>
+    <div class="discovery-hub-card" onclick="filterCatalogByDiscoveryHub('new', this)" style="display: inline-block; min-width: 160px; padding: 12px; background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; flex-shrink: 0;">
+        <i class="fas fa-sparkles" style="color: #00bcd4; font-size: 1.2rem; margin-bottom: 6px; display: block;"></i>
+        <span style="font-weight: bold; font-size: 0.85rem; color: #fff; display: block;">New Arrivals</span>
+        <small style="font-size: 0.65rem; color: rgba(255,255,255,0.6); display: block; margin-top: 2px;">Fresh Drops</small>
+    </div>
+</div>
+    
+    <div id="preview-container-grid" style="display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); grid-auto-rows: 1fr; align-items: stretch; gap: 12px; overflow-x: auto; background: #a80f12; border-radius: 12px; padding: 8px; margin-top: -12px; margin-bottom: 18px;">
+        </div>
+</div>
+            <div id="search-result-summary" class="search-result-summary hidden"></div>
+            <div class="product-grid" id="product-grid-container"></div>
+
+            <div class="pagination-footer">
+                <div class="pagination-spacer"></div>
+                <div class="pagination-counter" id="pagination-text">Page 1 out of 1</div>
+                <div class="pagination-controls">
+                    <button id="prev-page-btn" class="page-arrow-btn" onclick="changePage(-1)" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="next-page-btn" class="page-arrow-btn" onclick="changePage(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+               <h4 style="padding-left: 20px; padding-top: 20px;">We saved this for you</h1><div class="product-row">
+    <div class="product-card">
+        <img src="dealday/3fffb334-ce2e-4ae0-acbc-019028b99d50.jpg" alt="Product">
+        <p>Classic Ladies B...</p>
+        <h4 style="color: #a80f12;">GH₵ 70.00</h4>
+    </div>
+
+    
+   <div class="product-card">
+        <img src="dealday/IMG_0638.JPG" alt="Product">
+        <p>Electric Burner...</p>
+        <h4 style="color: #a80f12;">GH₵ 550.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="dealday/cee8a5f8-f0d7-48dd-8cff-656e821906f0.jpg" alt="Product">
+        <p>30pcs Hanging P..</p>
+        <h4 style="color: #a80f12;">GH₵ 60.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="dealday/IMG_0952.JPG" alt="Product">
+        <p> 6 Set Cooking...</p>
+        <h4 style="color: #a80f12;">GH₵ 1,150.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="dealday/IMG_0625.JPG" alt="Product">
+        <p>Portable WIFI...</p>
+        <h4 style="color: #a80f12;">GH₵ 400.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="dealday/IMG_0626.JPG" alt="Product">
+        <p>Relaxing Sofa...</p>
+        <h4 style="color:#a80f12;">GH₵ 350.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="dealday/IMG_0789.JPG" alt="Product">
+        <p>Cooking Pot...</p>
+        <h4 style="color: #a80f12;">GH₵ 450.00</h4>
+    </div>
+
+</div>
+
+<div class="Level-up-header">
+    <div class="title">
+        <i class="fa-solid fa-gift" aria-hidden="true" style="padding-left: 20px; margin-right:8px;"></i> <span>Faala Deals</span>
+    </div>
+
+    <a href="more-items.html" class="see-all" style="color: rgb(0, 0, 0); padding-right: 30px;">See All</a>
+</div>
+
+<!-- Product Row (Scrollable) -->
+<div class="product-row">
+    <!-- Product Card 1 -->
+    <div class="product-card">
+        <img src="premium/f1.jpg" alt="Product">
+        <p>Thermos Cup...</p>
+        <h4 style="color:#a80f12;">GH₵ 60.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="premium/f2.jpg" alt="Product">
+        <p> Leather Bag...</p>
+        <h4 style="color:#a80f12;">GH₵ 90.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="premium/f3.jpg" alt="Product">
+        <p>Square Soup...</p>
+        <h4 style="color: #a80f12;">GH₵ 450.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="premium/f4.jpg" alt="Product">
+        <p>Clothes Hanger...</p>
+        <h4 style="color: #a80f12;">GH₵ 15.00</h4>
+    </div>
+
+   <div class="product-card">
+        <img src="premium/f5.jpg" alt="Product">
+        <p>Polo Roundneck...</p>
+        <h4 style="color: #a80f12;">GH₵ 80.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="premium/f6.jpg" alt="Product">
+        <p>Ladies Heels...</p>
+        <h4 style="color: #a80f12;">GH₵ 150.00</h4>
+    </div>
+
+    <div class="product-card">
+        <img src="premium/f7.webp" alt="Product">
+        <p>1TB External...</p>
+        <h4 style="color:#a80f12;">GH₵ 500.00</h4>
+    </div>
+</div>
+
+<div class="upgrade-order">
+    upgrade
+</div>
+ 
+<div class="slider-container">
+    <div class="slider" data-slider-group="upgrade"></div>
+</div>
+
+<div class="seo-content-container">
+    <h2>The Best Online Shopping Site in Ghana</h2>
+    
+    <div id="seo-text" class="seo-text collapsed">
+        <p>
+            Welcome to <strong>Winest Collection</strong>, the leading online shopping platform where you can find everything you need, from <strong>electronics</strong>, <strong>fashion</strong>, and <strong>beauty products</strong> to <strong>home appliances</strong>, and more. Whether you're looking for the latest smartphones, affordable fashion, or must-have home electronics, Winest offers unbeatable deals with <strong>convenient delivery</strong>, <strong>competitive prices</strong>, and a <strong>trusted platform</strong> that makes online shopping easy and secure. Discover the convenience of shopping from the comfort of your home and explore our wide range of products. Start saving today with exclusive discounts, daily flash sales, and more. Ready to dive into the best deals? Let’s get started!
+        </p>
+        <h2 style="padding-top: 20px;">FAQs</h2>
+        <h3>How Can I Place an Order?</h3>
+        <p>Placing an order is easy! Simply browse our website, select the products you want, add them to your cart, and proceed to checkout. Follow the on-screen instructions to complete your purchase.</p>
+        <h3>What Payment Methods Do You Accept?</h3>
+        <p>Paystack has been one of the best payment methods at the moment. Using paystack cut across all payment methods including card, MTN, AirtelTigo & Telecel during the checkout process.</p>
+        <h3>How Long Does Delivery Take?</h3>
+        <p>Delivery times vary depending on your location and the product. We strive to deliver your orders as quickly as possible, and you can check the estimated delivery time during the checkout process.</p>
+        <h3>Do You Offer Refunds or Returns?</h3>
+        <p>Yes, we have a hassle-free return and refund policy. If you're not satisfied with your purchase, you can initiate a return request, and we'll guide you through the process.</p>
+        <h3>Is My Personal Information Safe?</h3>
+        <p>Absolutely. We take data security seriously and have robust measures in place to protect your personal information. Your data is safe with us.</p>
+    </div>
+
+    <button id="toggle-btn" onclick="toggleContent()">Show More</button>
+</div>
+
+        </main>
+
+
+        <main id="product-details-view" class="hidden">
+        </main>
+
+        <main class="store-container hidden" id="my-orders-view-section">
+            <div class="orders-page-header">
+                <button class="back-store-btn" onclick="closeOrdersPage()" data-i18n="backToStore">
+                    <i class="fas fa-arrow-left"></i> Back to Store
+                </button>
+                <h2 data-i18n="ordersHubTitle">My Orders Hub</h2>
+            </div>
+
+            <div class="orders-status-tabs-row">
+                <button class="order-tab-link active" onclick="switchOrderStatusTab('all')" data-i18n="orderTabAll">All</button>
+                <button class="order-tab-link" onclick="switchOrderStatusTab('pay')" data-i18n="orderTabPay">To Pay</button>
+                <button class="order-tab-link" onclick="switchOrderStatusTab('receive')" data-i18n="orderTabReceive">To Receive</button>
+            </div>
+
+            <div class="orders-items-list-wrapper" id="orders-list-target-container"></div>
+            
+            <div id="bulk-pay-footer-panel" class="bulk-pay-sticky-footer hidden">
+                <div class="bulk-info-segment">
+                    <span style="color:#aaa; font-size:0.9rem;" data-i18n="selectedQueueTotal">Selected Queue Total:</span>
+                    <strong id="bulk-selected-total-label" style="color:#f5b942; font-size:1.1rem; margin-left:8px; font-weight:700;">GH₵ 0.00</strong>
+                </div>
+                <button id="bulk-pay-btn" class="pay-now-action-btn" onclick="triggerBulkMoMoPayment()" data-i18n="paySelectedInBulk">Pay Selected in Bulk</button>
+            </div>
+        </main>
+
+     <!-- Left Side Bar / Drawer -->
+     <div id="sidebar" class="sidebar">
+       <button id="close-btn" class="close-btn1" aria-label="Close Menu">&times;</button>
+
+       <div class="sidebar-content">
+         <div class="sidebar-account-summary">
+           <img id="sidebar-profile-avatar" src="images/default-profile.jpg" alt="Profile" onerror="this.src='images/default-profile.jpg'">
+           <div>
+             <span class="sidebar-profile-label" data-i18n="sidebarSignedInAs">Signed in as</span>
+             <strong id="sidebar-profile-name" data-i18n="guestUser">Guest User</strong>
+           </div>
+         </div>
+
+         <h3 data-i18n="sidebarNeedHelp">NEED HELP?</h3>
+         <h3 data-i18n="sidebarMyAccount">MY WINEST ACCOUNT</h3>
+         <ul>
+           <li><a href="orders.html"><i class="fa-solid fa-box"></i> <span data-i18n="ordersTitle">Orders</span></a></li>
+           <li><a href="favorites.html"><i class="fa-solid fa-heart"></i> <span data-i18n="tooltipFavorites">Favorites</span></a></li>
+           <li><a href="pending-reviews.html"><i class="fa-solid fa-comment-dots"></i> <span data-i18n="pendingReviews">Pending Reviews</span></a></li>
+           <li><a href="vouchers.html"><i class="fa-solid fa-ticket"></i> <span data-i18n="vouchers">Vouchers</span></a></li>
+           <li id="sidebar-notification-link" class="sidebar-notification-link">
+             <a href="notifications.html"><i class="fa-solid fa-bell"></i> <span data-i18n="notifications">Notifications</span> <span id="sidebar-notification-badge" class="notification-badge hidden">0</span></a>
+           </li>
+           <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span data-i18n="settings">Settings</span></a></li>
+         </ul>
+
+         <h3 data-i18n="sidebarCategories">OUR CATEGORIES</h3>
+         <ul>
+           <li><a href="more-items.html"><i class="fa-solid fa-shirt"></i> <span data-i18n="pageFashion">Fashion</span></a></li>
+           <li><a href="more-items.html"><i class="fa-solid fa-mobile-screen"></i> <span data-i18n="categoryPhonesAccessories">Phones & Accessories</span></a></li>
+           <li><a href="more-items.html"><i class="fa-solid fa-spray-can-sparkles"></i> <span data-i18n="categoryHealthBeauty">Health & Beauty</span></a></li>
+         </ul>
+       </div>
+     </div>
+
+     <div id="overlay" class="overlay"></div>
+
+        <div id="side-panel-backdrop" class="side-panel-backdrop hidden" onclick="closeSidePanels()"></div>
+        <div id="cart-panel" class="side-panel">
+            <div class="panel-header">
+                <h3 data-i18n="cartHeading">My Shopping Cart</h3>
+                <button class="close-btn" onclick="togglePanel('cart-panel')">&times;</button>
+            </div>
+            <div class="panel-content" id="cart-items-container"></div>
+            <div class="panel-footer">
+                <div class="total-row">
+                    <span data-i18n="cartTotalLabel">Total:</span>
+                    <span id="cart-total">GH₵ 0.00</span>
+                </div>
+                <button class="btn-primary checkout-btn" onclick="(function(){ const raw = JSON.parse(localStorage.getItem('winest_cart') || '[]'); const items = Array.isArray(raw) ? raw : []; const payload = { mode: 'cart', items: items.map(item => ({ id: item.id, name: item.name, price: Number(item.price) || 0, quantity: Number(item.quantity) || 1, category: item.category || 'general', image: item.image || 'images/winest.png', selectedSize: item.selectedSize || '', selectedColor: item.selectedColor || '' })) }; localStorage.setItem('winest_checkout_payload', JSON.stringify(payload)); window.location.href = 'checkout.html'; })()" data-i18n="checkoutButton">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <div id="favorites-panel" class="side-panel">
+            <div class="panel-header">
+                <h3 data-i18n="favoritesHeading">Saved Favorites</h3>
+                <button class="close-btn" onclick="togglePanel('favorites-panel')">&times;</button>
+            </div>
+            <div class="panel-content" id="fav-items-container"></div>
+        </div>
+
+        <div id="momo-modal" class="modal-overlay hidden">
+            <div class="glass-card momo-card">
+                <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
+                <div class="checkout-header">
+                    <div>
+                        <span class="badge" style="background: rgba(255,204,0,0.12); color: #ffcc00; padding: 5px 10px; border-radius: 999px; font-size: 0.8rem;">Secure Checkout</span>
+                        <h3>Complete Your Purchase</h3>
+                        <p>Enter your delivery details below so our team can dispatch your order quickly and accurately.</p>
+                    </div>
+                    <div class="checkout-total-pill">
+                        <span>Total Due</span>
+                        <strong id="modal-total">GH₵ 0.00</strong>
+                    </div>
+                </div>
+
+                <form id="order-form" onsubmit="finalizeOrder(event)">
+                    <div class="checkout-row">
+                        <div class="input-group">
+                            <label for="momo-name">Full Name</label>
+                            <input type="text" id="momo-name" data-i18n-placeholder="momoNamePlaceholder" placeholder="Name for delivery" required oninput="updateCheckoutSummaryDetails()">
+                        </div>
+                        <div class="input-group">
+                            <label for="momo-number" data-i18n="momoNumberLabel">Mobile Number</label>
+                            <input type="tel" id="momo-number" data-i18n-placeholder="momoNumberPlaceholder" placeholder="e.g. 0541234567" pattern="[0-9]{10}" required>
+                        </div>
+                    </div>
+
+                    <div class="checkout-row">
+                        <div class="input-group">
+                            <label for="momo-network" data-i18n="selectNetworkLabel">Delivery Region</label>
+                            <select id="momo-network" required onchange="updateCheckoutSummaryDetails()">
+                                <option value="Ahafo">Ahafo</option>
+                                <option value="Ashanti">Ashanti</option>
+                                <option value="Bono">Bono</option>
+                                <option value="Bono East">Bono East</option>
+                                <option value="Central">Central</option>
+                                <option value="Eastern">Eastern</option>
+                                <option value="Greater Accra">Greater Accra</option>
+                                <option value="North East">North East</option>
+                                <option value="Northern">Northern</option>
+                                <option value="Oti">Oti</option>
+                                <option value="Savannah">Savannah</option>
+                                <option value="Upper East">Upper East</option>
+                                <option value="Upper West">Upper West</option>
+                                <option value="Volta">Volta</option>
+                                <option value="Western">Western</option>
+                                <option value="Western North">Western North</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="momo-email">Email Address</label>
+                            <input type="email" id="momo-email" placeholder="you@example.com">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="momo-address">Delivery Address</label>
+                        <input type="text" id="momo-address" placeholder="Street, town, landmark" required>
+                    </div>
+
+                    <div class="checkout-row full-width">
+                        <div class="input-group">
+                            <label for="momo-notes">Delivery Instructions</label>
+                            <textarea id="momo-notes" rows="3" placeholder="Leave any special instructions for delivery"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary checkout-submit">Confirm & Pay</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <button id="scroll-to-top-btn" class="scroll-to-top-btn" onclick="scrollToTop()" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div id="global-lightbox" class="lightbox-overlay" onclick="closeImagePopout()">
+        <button class="lightbox-close" onclick="closeImagePopout(event)">&times;</button>
+        <div class="lightbox-card" onclick="event.stopPropagation()">
+            <img id="lightbox-target-img" src="" alt="Full Scale Preview" class="lightbox-img">
+        </div>
+    </div>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+        <!-- Branding Section -->
+        <div class="footer-section">
+            <h3>Winest Collection</h3>
+            <p>Your premier fashion and lifestyle brand.</p>
+            <div class="social-icons">
+                <!-- Add your social media links here -->
+            </div>
+        </div>
+
+        <!-- Links Sections -->
+        <div class="footer-section">
+            <h4>SHOP</h4>
+            <ul>
+                <li><a href="more-items.html">All Products</a></li>
+                <li><a href="more-items.html?category=fashion">Fashion</a></li>
+                <li><a href="more-items.html?category=accessories">Accessories</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>HELP</h4>
+            <ul>
+                <li><a href="orders.html">Track Order</a></li>
+                <li><a href="orders.html">My Orders</a></li>
+                <li><a href="auth.html">Login</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="footer-section">
+   <div class="footer-section">
+    <h4>GET IN TOUCH</h4>
+    <p><i class="fas fa-map-marker-alt footer-icon-location"></i> Kasoa & Cape Coast</p>
+    
+    <p>
+        <i class="fab fa-whatsapp footer-icon-whatsapp"></i> 
+        <a href="https://wa.me/233505592866" target="_blank" style="color: #0e0800; text-decoration: none; font-weight: 400;">
+            0505592866
+        </a>
+    </p>
+    
+    <p><i class="fas fa-phone footer-icon-phone"></i> 0547060730 / 0244460010</p>
+    
+    <p><i class="fas fa-envelope footer-icon-email"></i> winestcollection@gmail.com</p>
+</div>
+</footer>
+
+    <script src="app.js"></script>
+    <script>
+        if (typeof window.switchAuth !== 'function') {
+            window.switchAuth = function(type) {
+                const loginForm = document.getElementById('login-form');
+                const registerForm = document.getElementById('register-form');
+                const loginTab = document.getElementById('tab-login');
+                const registerTab = document.getElementById('tab-register');
+
+                if (!loginForm || !registerForm) return;
+
+                const isLogin = type === 'login';
+                loginForm.classList.toggle('hidden', !isLogin);
+                registerForm.classList.toggle('hidden', isLogin);
+
+                if (loginTab) loginTab.classList.toggle('active', isLogin);
+                if (registerTab) registerTab.classList.toggle('active', !isLogin);
+            };
+        }
+
+        if (typeof window.handleAuth !== 'function') {
+            window.handleAuth = async function(event, type) {
+                event.preventDefault();
+
+                if (type === 'register') {
+                    const name = document.getElementById('register-name').value.trim();
+                    const email = document.getElementById('register-email').value.trim().toLowerCase();
+                    const phone = document.getElementById('register-phone').value.trim();
+                    const password = document.getElementById('register-password').value;
+
+                    if (!name || !email || !phone || !password) {
+                        alert('Please complete all fields to create your account.');
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch('/api/auth/register', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ name, email, phone, password })
+                        });
+
+                        const result = await response.json();
+                        if (!response.ok) {
+                            alert(result.message || 'Registration failed.');
+                            return;
+                        }
+
+                        event.target.reset();
+                        window.switchAuth('login');
+                        alert(result.message || 'Registration successful! You can now log in with your credentials.');
+                    } catch (error) {
+                        console.error('Register failed:', error);
+                        alert('Registration failed. Please check the server and try again.');
+                    }
+                    return;
+                }
+
+                const email = document.getElementById('login-email').value.trim().toLowerCase();
+                const password = document.getElementById('login-password').value;
+
+                try {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const result = await response.json();
+                    if (!response.ok) {
+                        alert(result.message || 'Access denied! Incorrect email or password.');
+                        return;
+                    }
+
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('winest_current_user', JSON.stringify({
+                        id: result.user.id,
+                        name: result.user.name,
+                        email: result.user.email,
+                        phone: result.user.phone
+                    }));
+
+                    event.target.reset();
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error('Login failed:', error);
+                    alert('Login failed. Please check the server and try again.');
+                }
+            };
+        }
+
+        const STORE_PROMO_CONFIG = {
+            'call-to-order': {
+                key: 'winest_promo_slides_call_to_order',
+                defaults: [
+                    'ads/ad1.jpeg',
+                    'ads/ad2.jpeg',
+                    'ads/ad3.jpeg',
+                    'ads/ad4.jpeg',
+                    'ads/ad5.jpeg',
+                    'ads/ad6.jpeg'
+                ]
+            },
+            'upgrade': {
+                key: 'winest_promo_slides_upgrade',
+                defaults: [
+                    'ads/Untitled - 19 July 2026 at 02.29.41 (5).png',
+                    'ads/Untitled - 19 July 2026 at 02.29.41.png',
+                    'ads/Untitled - 19 July 2026 at 02.29.41 (1).png',
+                    'ads/Untitled - 19 July 2026 at 02.29.41 (2).png',
+                    'ads/Untitled - 19 July 2026 at 02.29.41 (3).png',
+                    'ads/Untitled - 19 July 2026 at 02.29.41 (4).png'
+                ]
+            },
+            'premium': {
+                key: 'winest_promo_slides_premium',
+                defaults: [
+                    'premium/p5.png',
+                    'premium/p2.png',
+                    'premium/p1.png',
+                    'premium/p3.png',
+                    'premium/p4.png'
+                ]
+            }
+        };
+
+        function getStorePromoSlides(group) {
+            const config = STORE_PROMO_CONFIG[group];
+            if (!config) return [];
+
+            try {
+                const stored = localStorage.getItem(config.key);
+                if (!stored) {
+                    localStorage.setItem(config.key, JSON.stringify(config.defaults.map((src, index) => ({ id: `${group}-${index + 1}`, src }))));
+                    return config.defaults;
+                }
+
+                const parsed = JSON.parse(stored);
+                if (!Array.isArray(parsed) || !parsed.length) return config.defaults;
+
+                return parsed
+                    .map((item) => item && (item.src || item))
+                    .filter((src) => typeof src === 'string' && src.trim().length > 0);
+            } catch (error) {
+                return config.defaults;
+            }
+        }
+
+        function renderPromoSliders() {
+            Object.entries(STORE_PROMO_CONFIG).forEach(([group, config]) => {
+                const slider = document.querySelector(`[data-slider-group="${group}"]`);
+                if (!slider) return;
+
+                const slides = getStorePromoSlides(group);
+                const repeatedSlides = [...slides, ...slides];
+                slider.innerHTML = repeatedSlides.map((src, index) => `
+                    <img src="${src}" alt="${group} promo slide ${index + 1}" onerror="this.src='images/winest.png'">
+                `).join('');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderPromoSliders);
+        window.addEventListener('storage', (event) => {
+            if (Object.values(STORE_PROMO_CONFIG).some((config) => config.key === event.key)) {
+                renderPromoSliders();
+            }
+        });
+    </script>
+</body>
+</html>

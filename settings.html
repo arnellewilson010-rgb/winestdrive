@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winest Collection | Settings</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-start: hsl(0, 94%, 21%);
+      --bg-mid: hsl(0, 93%, 24%);
+      --bg-end: hsl(0, 97%, 24%);
+      --card-bg: rgba(255,255,255,0.08);
+      --line: rgba(255,255,255,0.15);
+      --text: #fff;
+      --muted: rgba(255,255,255,0.8);
+      --gold: #fbbf24;
+      --panel: rgba(20, 20, 20, 0.78);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; font-family: Arial, sans-serif; background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%); color: var(--text); }
+    .page-shell { max-width: 900px; margin: 90px auto 40px; padding: 0 20px 30px; }
+    .back-btn, .cta-btn, .settings-action { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; border-radius: 10px; font-weight: 700; }
+    .back-btn { color: var(--text); background: rgba(255,255,255,0.06); border: 1px solid var(--line); }
+    .cta-btn { background: var(--gold); color: #131313; }
+    .page-header { display: flex; align-items: center; gap: 16px; margin: 12px 0 18px; }
+    .page-header h1 { margin: 0; font-size: clamp(1.8rem,3vw,2.6rem); }
+    p { margin: 0 0 22px; color: var(--muted); line-height: 1.6; }
+    .settings-panel {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.16);
+    }
+    .settings-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(0,0,0,0.08);
+    }
+    .settings-option:last-child { border-bottom: none; }
+    .settings-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .settings-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--gold); font-size: 1.1rem;
+    }
+    .settings-text strong {
+      display: block; margin-bottom: 5px; font-size: 1rem;
+    }
+    .settings-text span {
+      display: block; color: rgba(255,255,255,0.72); font-size: 0.9rem; line-height: 1.5;
+    }
+    .settings-action {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .settings-detail-panel {
+      margin-top: 18px;
+      background: rgba(20,20,20,0.62);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+    .settings-subpanel {
+      display: none;
+      padding: 8px 4px;
+    }
+    .settings-subpanel.active-panel {
+      display: block;
+    }
+    .settings-submenu-header {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.92rem; color: #ffd700; font-weight: 600; margin-bottom: 14px;
+    }
+    .profile-pic-upload-section {
+      text-align: center; margin-bottom: 15px; background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px;
+    }
+    .profile-pic-upload-section img {
+      width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.2); margin-bottom: 8px;
+    }
+    .settings-form-group {
+      display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;
+    }
+    .settings-form-group label {
+      font-size: 0.75rem; color: #cfcfcf; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .settings-form-group input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: #fff;
+    }
+    .settings-form-group input:focus { outline: none; border-color: rgba(255,255,255,0.3); }
+    .settings-dropdown-list {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .settings-dropdown-item {
+      display: flex; align-items: center; gap: 10px; width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; color: #fff; padding: 12px 14px; cursor: pointer; text-align: left;
+    }
+    .device-session-list {
+      display: flex; flex-direction: column; gap: 10px; margin-top: 12px;
+    }
+    .device-session-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 14px;
+    }
+    .device-session-item strong {
+      display: block; color: #fff; margin-bottom: 4px;
+    }
+    .device-session-item small {
+      display: block; color: rgba(255,255,255,0.7);
+    }
+    .device-session-actions { display: flex; align-items: center; gap: 8px; }
+    .state-pill {
+      display: inline-flex; align-items: center; justify-content: center; padding: 5px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+    }
+    .state-pill.current { background: rgba(34,197,94,0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.45); }
+    .danger-btn {
+      background: rgba(220, 38, 38, 0.14); color: #fca5a5; border: 1px solid rgba(248,113,113,0.35); border-radius: 10px; padding: 8px 12px; font-weight: 700; cursor: pointer;
+    }
+    .secondary-btn {
+      background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 8px 12px; font-weight: 700; cursor: pointer;
+    }
+    .account-action-stack {
+      display: flex; flex-direction: column; gap: 10px; margin-top: 16px;
+    }
+    @media (max-width: 640px) {
+      .settings-option { flex-direction: column; align-items: flex-start; }
+      .settings-action { width: 100%; }
+      .device-session-item { flex-direction: column; align-items: flex-start; }
+      .device-session-actions { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-circles" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none;">
+    <div class="circle circle-1" style="background:#6366f1;width:400px;height:400px;top:-10%;right:10%;left:auto;bottom:auto;filter:blur(80px);opacity:0.4;border:none;border-radius:50%;position:absolute;z-index:0;"></div>
+    <div class="circle circle-2" style="background:#db2777;width:500px;height:500px;bottom:-10%;left:5%;top:auto;right:auto;filter:blur(80px);opacity:0.4;border:none;border-radius:50%;position:absolute;z-index:0;"></div>
+  </div>
+  <div class="page-shell">
+    <div class="page-header">
+      <a class="back-btn" href="index.html">← Back to Store</a>
+      <h1 data-i18n="settingsPageTitle">Settings</h1>
+    </div>
+    <p data-i18n="settingsPageIntro">Adjust your account details, display theme, and language preferences from one place.</p>
+
+    <div class="settings-panel">
+      <div class="settings-option">
+        <div class="settings-label">
+          <div class="settings-icon"><i class="fas fa-user-cog"></i></div>
+          <div class="settings-text">
+            <strong data-i18n="settingsMyProfile">My Profile</strong>
+            <span data-i18n="settingsMyProfileText">Manage your name, profile picture, and password.</span>
+          </div>
+        </div>
+        <button class="settings-action" type="button" onclick="showSettingsPanel('profile-settings-panel')" data-i18n="settingsOpen">Open</button>
+      </div>
+
+      <div class="settings-option">
+        <div class="settings-label">
+          <div class="settings-icon"><i class="fas fa-laptop"></i></div>
+          <div class="settings-text">
+            <strong>Manage Devices</strong>
+            <span>View active and previous devices connected to your account.</span>
+          </div>
+        </div>
+        <button class="settings-action" type="button" onclick="showSettingsPanel('device-settings-panel')">Manage</button>
+      </div>
+
+      <div class="settings-option">
+        <div class="settings-label">
+          <div class="settings-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="settings-text">
+            <strong>Account Protection</strong>
+            <span>Deactivate or permanently delete your account.</span>
+          </div>
+        </div>
+        <button class="settings-action" type="button" onclick="showSettingsPanel('account-settings-panel')">Open</button>
+      </div>
+
+      <div class="settings-option">
+        <div class="settings-label">
+          <div class="settings-icon"><i class="fas fa-language"></i></div>
+          <div class="settings-text">
+            <strong data-i18n="settingsLanguage">Language</strong>
+            <span data-i18n="settingsLanguageText">Switch between English, French, Spanish, and Twi.</span>
+          </div>
+        </div>
+        <button class="settings-action" type="button" onclick="showSettingsPanel('language-settings-panel')" data-i18n="settingsSet">Set</button>
+      </div>
+
+      <div class="settings-option">
+        <div class="settings-label">
+          <div class="settings-icon"><i class="fas fa-paint-brush"></i></div>
+          <div class="settings-text">
+            <strong data-i18n="settingsDisplayMode">Display Mode</strong>
+            <span data-i18n="settingsDisplayText">Choose between light and dark themes.</span>
+          </div>
+        </div>
+        <button class="settings-action" type="button" onclick="showSettingsPanel('theme-settings-panel')" data-i18n="settingsTheme">Theme</button>
+      </div>
+    </div>
+
+    <div id="settings-detail-panel" class="settings-detail-panel">
+      <div id="profile-settings-panel" class="settings-subpanel active-panel">
+        <div class="settings-submenu-header"><i class="fas fa-arrow-left"></i> My Profile</div>
+        <div class="profile-pic-upload-section">
+          <img id="settings-profile-preview" src="images/default-profile.jpg" alt="Profile preview" onerror="this.src='images/default-profile.jpg'">
+          <label for="settings-profile-avatar-input" style="display:inline-block; background: rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:6px 10px; cursor:pointer; font-size:0.8rem; margin:0 auto;">
+            <i class="fas fa-camera" style="margin-right:6px;"></i>Upload Picture
+          </label>
+          <input id="settings-profile-avatar-input" type="file" accept="image/*" style="display:none;" onchange="executeProfileImageSerialization(event)" />
+        </div>
+
+        <div class="settings-form-group">
+          <label data-i18n="profileAccountName">Account Holder Name</label>
+          <input type="text" id="settings-profile-name" value="Guest User" readonly>
+        </div>
+
+        <div class="settings-form-group">
+          <label data-i18n="profileCurrentPassword">Current Password</label>
+          <input type="password" id="settings-profile-password" value="********" readonly>
+        </div>
+
+        <div class="settings-form-group">
+          <label data-i18n="profileNewPassword">New Password</label>
+          <input type="password" id="settings-new-password" placeholder="Enter new password">
+        </div>
+
+        <button class="settings-action" type="button" onclick="updateAccountPassword(); updateSettingsStatus();" style="width:100%; margin-top:8px;" data-i18n="menuUpdatePassword">Update Password</button>
+      </div>
+
+      <div id="device-settings-panel" class="settings-subpanel">
+        <div class="settings-submenu-header"><i class="fas fa-arrow-left"></i> Manage Devices</div>
+        <p style="margin-bottom:10px; color: rgba(255,255,255,0.8);">This account is currently signed in on the device below. You can remove older sessions.</p>
+        <div id="device-session-list" class="device-session-list"></div>
+      </div>
+
+      <div id="account-settings-panel" class="settings-subpanel">
+        <div class="settings-submenu-header"><i class="fas fa-arrow-left"></i> Account Protection</div>
+        <div class="account-action-stack">
+          <button class="secondary-btn" type="button" onclick="deactivateAccount(false)">Deactivate account</button>
+          <button class="danger-btn" type="button" onclick="deactivateAccount(true)">Delete account permanently</button>
+        </div>
+      </div>
+
+      <div id="language-settings-panel" class="settings-subpanel">
+        <div class="settings-submenu-header"><i class="fas fa-arrow-left"></i> Language</div>
+        <div class="settings-dropdown-list">
+          <button class="settings-dropdown-item" type="button" onclick="applyLanguageTranslation('en'); updateSettingsStatus();"><i class="fas fa-globe"></i> English</button>
+          <button class="settings-dropdown-item" type="button" onclick="applyLanguageTranslation('fr'); updateSettingsStatus();"><i class="fas fa-language"></i> Français</button>
+          <button class="settings-dropdown-item" type="button" onclick="applyLanguageTranslation('es'); updateSettingsStatus();"><i class="fas fa-language"></i> Español</button>
+          <button class="settings-dropdown-item" type="button" onclick="applyLanguageTranslation('tw'); updateSettingsStatus();"><i class="fas fa-language"></i> Twi</button>
+        </div>
+      </div>
+
+      <div id="theme-settings-panel" class="settings-subpanel">
+        <div class="settings-submenu-header"><i class="fas fa-arrow-left"></i> Display Mode</div>
+        <div class="settings-dropdown-list">
+          <button class="settings-dropdown-item" type="button" onclick="switchDisplayTheme('light'); updateSettingsStatus();"><i class="fas fa-sun"></i> Light Theme</button>
+          <button class="settings-dropdown-item" type="button" onclick="switchDisplayTheme('dark'); updateSettingsStatus();"><i class="fas fa-moon"></i> Dark Theme</button>
+        </div>
+      </div>
+    </div>
+
+    <a class="cta-btn" href="index.html" style="margin-top: 22px;">Back to Shop</a>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function showSettingsPanel(panelId) {
+      document.querySelectorAll('.settings-subpanel').forEach(panel => panel.classList.remove('active-panel'));
+      const target = document.getElementById(panelId);
+      if (target) target.classList.add('active-panel');
+    }
+
+    function getDeviceSignature() {
+      return `${navigator.userAgent || 'browser'}|${screen.width || 0}x${screen.height || 0}`;
+    }
+
+    function getCurrentUserEmail() {
+      try {
+        const currentUser = JSON.parse(localStorage.getItem('winest_current_user') || 'null');
+        return currentUser && currentUser.email ? currentUser.email.toLowerCase() : '';
+      } catch (error) {
+        return '';
+      }
+    }
+
+    function ensureDeviceSessionRegistry() {
+      const userEmail = getCurrentUserEmail();
+      if (!userEmail) return;
+
+      const sessionKey = 'winest_device_sessions';
+      const savedSessions = JSON.parse(localStorage.getItem(sessionKey) || '[]');
+      const currentSignature = getDeviceSignature();
+      const userSessions = savedSessions.filter(session => (session.userEmail || '').toLowerCase() === userEmail);
+
+      const existingSession = userSessions.find(session => session.signature === currentSignature);
+      const deviceLabel = `${navigator.platform || 'Browser'} • ${navigator.userAgent.includes('Mobile') ? 'Mobile' : 'Desktop'}`;
+
+      const nextSession = {
+        id: existingSession ? existingSession.id : `device-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        userEmail,
+        label: existingSession ? existingSession.label : deviceLabel,
+        signature: currentSignature,
+        browser: navigator.userAgent || 'Browser',
+        lastSeen: new Date().toISOString(),
+        current: true,
+        active: true
+      };
+
+      const cleanedSessions = savedSessions.filter(session => (session.userEmail || '').toLowerCase() !== userEmail);
+      cleanedSessions.push(nextSession);
+
+      const finalSessions = cleanedSessions.map(session => ({
+        ...session,
+        userEmail: (session.userEmail || '').toLowerCase(),
+        current: session.signature === currentSignature,
+        active: session.active !== false
+      }));
+
+      localStorage.setItem(sessionKey, JSON.stringify(finalSessions));
+    }
+
+    function removeDeviceSession(deviceId) {
+      const sessionKey = 'winest_device_sessions';
+      const sessions = JSON.parse(localStorage.getItem(sessionKey) || '[]');
+      const filtered = sessions.filter(session => session.id !== deviceId);
+      localStorage.setItem(sessionKey, JSON.stringify(filtered));
+      renderDeviceSessions();
+    }
+
+    function renderDeviceSessions() {
+      const container = document.getElementById('device-session-list');
+      if (!container) return;
+
+      const userEmail = getCurrentUserEmail();
+      if (!userEmail) {
+        container.innerHTML = '<p style="color: rgba(255,255,255,0.8); margin:0;">No active account found.</p>';
+        return;
+      }
+
+      const sessions = JSON.parse(localStorage.getItem('winest_device_sessions') || '[]')
+        .filter(session => (session.userEmail || '').toLowerCase() === userEmail)
+        .sort((a, b) => {
+          const aCurrent = a.current ? 1 : 0;
+          const bCurrent = b.current ? 1 : 0;
+          if (aCurrent !== bCurrent) return bCurrent - aCurrent;
+          return new Date(b.lastSeen || 0) - new Date(a.lastSeen || 0);
+        });
+
+      if (!sessions.length) {
+        ensureDeviceSessionRegistry();
+        renderDeviceSessions();
+        return;
+      }
+
+      container.innerHTML = sessions.map(session => {
+        const isCurrent = !!session.current;
+        const removeButton = isCurrent ? '' : `<button class="danger-btn" type="button" data-remove-device="${session.id}">Remove</button>`;
+
+        return `
+          <div class="device-session-item">
+            <div>
+              <strong>${session.label || 'Current device'}</strong>
+              <small>${session.browser || 'Web browser'} • ${new Date(session.lastSeen || Date.now()).toLocaleString()}</small>
+            </div>
+            <div class="device-session-actions">
+              <span class="state-pill ${isCurrent ? 'current' : ''}">${isCurrent ? 'Current' : 'Previous'}</span>
+              ${removeButton}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-remove-device]').forEach(button => {
+        button.addEventListener('click', () => removeDeviceSession(button.dataset.removeDevice));
+      });
+    }
+
+    function deactivateAccount(permanent) {
+      const currentUser = JSON.parse(localStorage.getItem('winest_current_user') || 'null');
+      if (!currentUser || !currentUser.email) {
+        alert('You are not signed in to an account.');
+        return;
+      }
+
+      const email = currentUser.email.toLowerCase();
+      const confirmed = window.confirm(
+        permanent
+          ? 'This will permanently delete your account and all saved profile data. Continue?'
+          : 'This will deactivate your account and sign you out. Continue?'
+      );
+
+      if (!confirmed) return;
+
+      const users = JSON.parse(localStorage.getItem('winest_users') || '[]');
+      if (permanent) {
+        const updatedUsers = users.filter(user => (user.email || '').toLowerCase() !== email);
+        localStorage.setItem('winest_users', JSON.stringify(updatedUsers));
+      } else {
+        const deactivated = JSON.parse(localStorage.getItem('winest_deactivated_accounts') || '[]');
+        if (!deactivated.includes(email)) deactivated.push(email);
+        localStorage.setItem('winest_deactivated_accounts', JSON.stringify(deactivated));
+      }
+
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('winest_current_user');
+      localStorage.removeItem('winest_device_sessions');
+      localStorage.removeItem('winest_cart');
+      localStorage.removeItem('winest_favs');
+      localStorage.removeItem('winest_order_state');
+      localStorage.removeItem('winest_discount_active_guest');
+      localStorage.removeItem('winest_discount_used_code_guest');
+
+      if (typeof window.logout === 'function') {
+        window.logout();
+      }
+
+      alert(permanent ? 'Your account has been permanently deleted.' : 'Your account has been deactivated.');
+      window.location.href = 'index.html';
+    }
+
+    function updateSettingsStatus() {
+      const preview = document.getElementById('settings-profile-preview');
+      const profileName = document.getElementById('settings-profile-name');
+      const currentUser = JSON.parse(localStorage.getItem('winest_current_user') || 'null');
+      if (preview) {
+        const avatar = currentUser && currentUser.avatar ? currentUser.avatar : 'images/default-profile.jpg';
+        preview.src = avatar;
+      }
+      if (profileName) {
+        const name = currentUser && currentUser.name ? currentUser.name : 'Guest User';
+        profileName.value = name;
+      }
+      renderDeviceSessions();
+    }
+
+    window.ensureDeviceSessionRegistry = ensureDeviceSessionRegistry;
+    window.renderDeviceSessions = renderDeviceSessions;
+    window.removeDeviceSession = removeDeviceSession;
+    window.deactivateAccount = deactivateAccount;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      ensureDeviceSessionRegistry();
+      updateSettingsStatus();
+    });
+    window.addEventListener('storage', updateSettingsStatus);
+  </script>
+</body>
+</html>
